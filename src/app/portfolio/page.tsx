@@ -100,8 +100,8 @@ export default function PortfolioPage() {
                     <div className={styles.partnerContent}>
                         <h2 className={styles.partnerTitle}>Building Something Exceptional?</h2>
                         <p className={styles.partnerText}>
-                            We're always looking to connect with visionary founders.
-                            If you're building in our focus areas, let's talk.
+                            We&apos;re always looking to connect with visionary founders.
+                            If you&apos;re building in our focus areas, let&apos;s talk.
                         </p>
                         <a href="/contact" className={styles.partnerBtn}>
                             Get in Touch

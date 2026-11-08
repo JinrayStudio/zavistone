@@ -15,6 +15,20 @@
     padding: 0 var(--container-padding);
 }
 
+.betaBadge {
+    display: inline-block;
+    background: rgba(204, 0, 0, 0.15);
+    border: 1px solid #cc0000;
+    color: #ff4444;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+    margin-bottom: var(--space-4);
+    text-transform: uppercase;
+}
+
 .title {
     font-family: var(--font-serif);
     font-size: var(--text-hero);
@@ -25,7 +39,140 @@
 .subtitle {
     font-size: var(--text-xl);
     color: var(--color-text-muted);
-    max-width: 500px;
+    max-width: 600px;
+    line-height: 1.5;
+}
+
+/* Live Signals Section */
+.signalsSection {
+    padding: var(--space-12) 0;
+    background: #0d0d0d;
+    border-bottom: 1px solid var(--color-gray);
+}
+
+.sectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--space-8);
+}
+
+.sectionTitle {
+    font-family: var(--font-serif);
+    font-size: var(--text-2xl);
+    font-weight: 600;
+}
+
+.liveIndicator {
+    color: #ff4444;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+.signalsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--space-6);
+}
+
+.signalCard {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: all 0.2s ease-in-out;
+}
+
+.signalCard:hover {
+    border-color: rgba(204, 0, 0, 0.5);
+    transform: translateY(-2px);
+}
+
+.cardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.75rem;
+}
+
+.scorePill {
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+}
+
+.highPill {
+    background: rgba(204, 0, 0, 0.2);
+    border: 1px solid rgba(204, 0, 0, 0.5);
+    color: #ff6666;
+}
+
+.watchPill {
+    background: rgba(245, 158, 11, 0.2);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    color: #fbbf24;
+}
+
+.sourceTag {
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+}
+
+.signalTitle {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #fff;
+    line-height: 1.4;
+}
+
+.signalDesc {
+    font-size: 0.85rem;
+    color: #aaa;
+    line-height: 1.5;
+    margin-bottom: 1.25rem;
+}
+
+.cardFooter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 0.75rem;
+    font-size: 0.75rem;
+}
+
+.category {
+    color: #888;
+}
+
+.sourceLink {
+    color: #cc0000;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.sourceLink:hover {
+    color: #ff4444;
+}
+
+.noSignals {
+    text-align: center;
+    padding: 3rem;
+    color: var(--color-text-muted);
 }
 
 /* Filters */
@@ -137,7 +284,7 @@
 
 /* Mobile Styles */
 @media (max-width: 768px) {
-    .grid {
+    .grid, .signalsGrid {
         grid-template-columns: 1fr;
     }
 }

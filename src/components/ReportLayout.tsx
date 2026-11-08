@@ -55,8 +55,6 @@ function renderContent(content: string) {
     const elements: React.ReactNode[] = [];
     const lines = content.split('\n');
     let currentParagraph: string[] = [];
-    let sectionIndex = 0;
-
     const flushParagraph = () => {
         if (currentParagraph.length > 0) {
             const text = currentParagraph.join(' ').trim();
@@ -85,7 +83,6 @@ function renderContent(content: string) {
             flushParagraph();
             const title = trimmed.replace('## ', '');
             const id = title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-            sectionIndex++;
             elements.push(
                 <h2 key={`h2-${i}`} id={id} data-section={id} className={styles.contentH2}>
                     {title}
@@ -146,12 +143,54 @@ function renderContent(content: string) {
             continue;
         }
 
+        // Handle YouTube Embeds
+        const youtubeMatch = trimmed.match(/^https?:\/\/(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]+)(\S*)?$/);
+        if (youtubeMatch) {
+            flushParagraph();
+            elements.push(
+                <VideoEmbed
+                    key={`video-${i}`}
+                    src={`https://www.youtube.com/embed/${youtubeMatch[1]}`}
+                    title="YouTube video player"
+                />
+            );
+            continue;
+        }
+
+        // Handle Vimeo Embeds
+        const vimeoMatch = trimmed.match(/^https?:\/\/(?:www\.)?vimeo\.com\/([0-9]+)(\S*)?$/);
+        if (vimeoMatch) {
+            flushParagraph();
+            elements.push(
+                <VideoEmbed
+                    key={`video-${i}`}
+                    src={`https://player.vimeo.com/video/${vimeoMatch[1]}`}
+                    title="Vimeo video player"
+                />
+            );
+            continue;
+        }
+
         // Accumulate paragraph text
         currentParagraph.push(trimmed);
     }
 
     flushParagraph();
     return elements;
+}
+
+function VideoEmbed({ src, title }: { src: string; title: string }) {
+    return (
+        <div className={styles.videoWrapper}>
+            <iframe
+                src={src}
+                title={title}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                className={styles.videoFrame}
+            />
+        </div>
+    );
 }
 
 // ================================================

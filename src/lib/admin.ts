@@ -1,34 +1,57 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest } from 'next/server';
+import { ContentStatus } from './types/content';
+import { updateSupabaseContentStatus } from './supabase';
+import { logAutomation } from './logger';
 
-// Simple password-based authentication
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'zavistone2026';
+import crypto from 'crypto';
+
+// Password-based authentication (Must be set via ADMIN_PASSWORD env var)
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 const SESSION_COOKIE = 'admin_session';
 
+function computeHmacSignature(timestampStr: string): string {
+    return crypto
+        .createHmac('sha256', ADMIN_PASSWORD)
+        .update(timestampStr)
+        .digest('hex');
+}
+
 export async function verifyAuth(request: NextRequest): Promise<boolean> {
+    if (!ADMIN_PASSWORD) return false;
     const session = request.cookies.get(SESSION_COOKIE);
-    if (!session) return false;
+    if (!session || !session.value) return false;
 
-    // Simple token verification
     try {
-        const decoded = Buffer.from(session.value, 'base64').toString();
-        const [password, timestamp] = decoded.split(':');
-        const sessionTime = parseInt(timestamp);
-        const now = Date.now();
+        const parts = session.value.split('.');
+        if (parts.length !== 2) return false;
 
-        // Session valid for 24 hours
-        if (password === ADMIN_PASSWORD && (now - sessionTime) < 24 * 60 * 60 * 1000) {
-            return true;
+        const [timestampStr, signature] = parts;
+        const sessionTime = parseInt(timestampStr, 10);
+        if (isNaN(sessionTime)) return false;
+
+        const now = Date.now();
+        // Session valid for 24 hours, rejecting future timestamps (> 1 min drift)
+        if (now - sessionTime > 24 * 60 * 60 * 1000 || sessionTime > now + 60000) {
+            return false;
         }
+
+        const expectedSignature = computeHmacSignature(timestampStr);
+
+        const sigBuffer = Buffer.from(signature, 'utf8');
+        const expectedBuffer = Buffer.from(expectedSignature, 'utf8');
+
+        if (sigBuffer.length !== expectedBuffer.length) return false;
+        return crypto.timingSafeEqual(sigBuffer, expectedBuffer);
     } catch {
         return false;
     }
-
-    return false;
 }
 
 export function createSession(): string {
-    const token = Buffer.from(`${ADMIN_PASSWORD}:${Date.now()}`).toString('base64');
-    return token;
+    if (!ADMIN_PASSWORD) throw new Error('ADMIN_PASSWORD environment variable is not configured');
+    const timestampStr = Date.now().toString();
+    const signature = computeHmacSignature(timestampStr);
+    return `${timestampStr}.${signature}`;
 }
 
 export function getSessionCookie(token: string) {
@@ -133,6 +156,8 @@ export async function createGitHubFile(slug: string, content: string): Promise<v
         const error = await response.json();
         throw new Error(`GitHub API error: ${error.message}`);
     }
+
+    await logAutomation('ADMIN_CREATE_POST', 'SUCCESS', `Created post ${slug} on GitHub repo`, slug);
 }
 
 export async function updateGitHubFile(slug: string, content: string, sha: string): Promise<void> {
@@ -161,6 +186,8 @@ export async function updateGitHubFile(slug: string, content: string, sha: strin
         const error = await response.json();
         throw new Error(`GitHub API error: ${error.message}`);
     }
+
+    await logAutomation('ADMIN_UPDATE_POST', 'SUCCESS', `Updated post ${slug} on GitHub repo`, slug);
 }
 
 export async function deleteGitHubFile(slug: string, sha: string): Promise<void> {
@@ -168,7 +195,6 @@ export async function deleteGitHubFile(slug: string, sha: string): Promise<void>
         throw new Error('GitHub credentials not configured');
     }
 
-    // Try both extensions
     const extensions = ['.mdx', '.md'];
 
     for (const ext of extensions) {
@@ -189,9 +215,17 @@ export async function deleteGitHubFile(slug: string, sha: string): Promise<void>
         );
 
         if (response.ok) {
+            await logAutomation('ADMIN_DELETE_POST', 'SUCCESS', `Deleted post ${slug} on GitHub repo`, slug);
             return;
         }
     }
 
     throw new Error('Failed to delete file');
+}
+
+// Update Content Workflow Status
+export async function setContentWorkflowStatus(slug: string, status: ContentStatus): Promise<boolean> {
+    const success = await updateSupabaseContentStatus(slug, status);
+    await logAutomation('WORKFLOW_STATUS_UPDATE', success ? 'SUCCESS' : 'WARNING', `Updated status to ${status}`, slug);
+    return success;
 }

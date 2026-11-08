@@ -9,11 +9,14 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.112.4",
     "@tailwindcss/postcss": "^4.1.18",
+    "@types/rss": "^0.0.32",
     "gray-matter": "^4.0.3",
     "next": "16.1.6",
     "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "react-dom": "19.2.3",
+    "rss": "^1.2.2"
   },
   "devDependencies": {
     "@netlify/plugin-nextjs": "^5.15.7",

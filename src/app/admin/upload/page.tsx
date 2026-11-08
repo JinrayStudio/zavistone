@@ -302,7 +302,9 @@ ${formData.content}
                     <section className={styles.section}>
                         <h2 className={styles.sectionTitle}>Report Content</h2>
                         <p className={styles.hint}>
-                            Use Markdown: ## for sections, ### for subsections, - for bullet points
+                            Use Markdown: ## for sections, ### for subsections, - for bullet points.
+                            <br />
+                            <strong>Tip:</strong> YouTube/Vimeo 링크를 한 줄에 따로 입력하면 자동으로 영상이 삽입됩니다.
                         </p>
 
                         <div className={styles.field}>

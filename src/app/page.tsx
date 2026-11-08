@@ -162,7 +162,7 @@ export default function Home() {
                 href={`/market-views/${post.slug}`}
                 className={styles.viewRow}
               >
-                <span className={styles.viewDate}>{formatDate(post.date)}</span>
+                <span className={styles.viewDate}>{formatDate(post.published_at || post.date)}</span>
                 <span className={styles.viewTitle}>{post.title}</span>
                 <span className={styles.viewArrow}>→</span>
               </Link>

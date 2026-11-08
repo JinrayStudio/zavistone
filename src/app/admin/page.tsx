@@ -4,18 +4,29 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import styles from './page.module.css';
 
-interface Post {
-    name: string;
-    path: string;
-    sha: string;
+export type ContentStatus = 'draft' | 'review' | 'approved' | 'published' | 'archived';
+
+interface ContentItemUI {
+    slug: string;
+    title: string;
+    category?: string;
+    content_type?: string;
+    status: ContentStatus;
+    published_at?: string;
+    opportunity_score?: number;
+    seo_score?: number;
+    name?: string;
+    sha?: string;
 }
 
 export default function AdminPage() {
     const [isLoggedIn, setIsLoggedIn] = useState(false);
     const [password, setPassword] = useState('');
-    const [posts, setPosts] = useState<Post[]>([]);
+    const [posts, setPosts] = useState<ContentItemUI[]>([]);
     const [loading, setLoading] = useState(false);
+    const [syncing, setSyncing] = useState(false);
     const [error, setError] = useState('');
+    const [message, setMessage] = useState('');
     const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
 
     const handleLogin = async (e: React.FormEvent) => {
@@ -45,11 +56,26 @@ export default function AdminPage() {
 
     const fetchPosts = async () => {
         setLoading(true);
+        setError('');
         try {
             const res = await fetch('/api/admin/posts');
             if (res.ok) {
                 const data = await res.json();
-                setPosts(data.files || []);
+                if (data.posts) {
+                    setPosts(data.posts);
+                } else if (data.files) {
+                    const mapped = data.files.map((f: { name: string; sha?: string }) => {
+                        const slug = f.name.replace(/\.(mdx?|md)$/, '');
+                        return {
+                            slug,
+                            title: slug.replace(/-/g, ' ').toUpperCase(),
+                            status: 'published' as ContentStatus,
+                            name: f.name,
+                            sha: f.sha,
+                        };
+                    });
+                    setPosts(mapped);
+                }
             } else if (res.status === 401) {
                 setIsLoggedIn(false);
             } else {
@@ -63,28 +89,75 @@ export default function AdminPage() {
         }
     };
 
-    const handleDelete = async (post: Post) => {
-        if (deleteConfirm !== post.name) {
-            setDeleteConfirm(post.name);
+    const handleStatusUpdate = async (slug: string, newStatus: ContentStatus) => {
+        setLoading(true);
+        setMessage('');
+        setError('');
+
+        try {
+            const res = await fetch('/api/admin/posts', {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ slug, status: newStatus }),
+            });
+
+            if (res.ok) {
+                setPosts(prev => prev.map(p => p.slug === slug ? { ...p, status: newStatus } : p));
+                setMessage(`[${slug}] 상태가 '${newStatus}'(으)로 업데이트되었습니다.`);
+            } else {
+                const data = await res.json();
+                setError(data.error || '상태 업데이트 실패');
+            }
+        } catch {
+            setError('상태 업데이트 중 오류가 발생했습니다.');
+        } finally {
+            setLoading(false);
+        }
+    };
+
+    const handleSync = async () => {
+        setSyncing(true);
+        setMessage('');
+        setError('');
+
+        try {
+            const res = await fetch('/api/admin/sync', { method: 'POST' });
+            const data = await res.json();
+
+            if (res.ok && data.success) {
+                setMessage(`MDX ↔ Supabase 동기화 완료 (${data.syncedCount}개 처리됨)`);
+                fetchPosts();
+            } else {
+                setError(data.message || data.error || '동기화 실패 (Supabase 환경변수를 확인하세요)');
+            }
+        } catch {
+            setError('동기화 중 오류 발생');
+        } finally {
+            setSyncing(false);
+        }
+    };
+
+    const handleDelete = async (post: ContentItemUI) => {
+        if (deleteConfirm !== post.slug) {
+            setDeleteConfirm(post.slug);
             return;
         }
 
         setLoading(true);
-        const slug = post.name.replace(/\.(mdx?|md)$/, '');
-
         try {
-            const res = await fetch(`/api/admin/posts/${slug}`, {
+            const res = await fetch(`/api/admin/posts/${post.slug}`, {
                 method: 'DELETE',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ sha: post.sha }),
             });
 
             if (res.ok) {
-                setPosts(posts.filter(p => p.name !== post.name));
+                setPosts(posts.filter(p => p.slug !== post.slug));
                 setDeleteConfirm(null);
+                setMessage(`[${post.slug}] 삭제 완료`);
             } else {
                 const data = await res.json();
-                setError(data.error || '삭제에 실패했습니다.');
+                setError(data.error || '삭제 실패');
             }
         } catch {
             setError('삭제 중 오류가 발생했습니다.');
@@ -94,7 +167,6 @@ export default function AdminPage() {
     };
 
     useEffect(() => {
-        // Check if already logged in
         fetch('/api/admin/posts').then(res => {
             if (res.ok) {
                 setIsLoggedIn(true);
@@ -111,7 +183,7 @@ export default function AdminPage() {
                         <h1 className={styles.loginTitle}>
                             ZAVISTONE<span className={styles.redDot}>.</span>
                         </h1>
-                        <p className={styles.loginSubtitle}>Admin Access</p>
+                        <p className={styles.loginSubtitle}>Intelligence OS Admin</p>
 
                         <form onSubmit={handleLogin} className={styles.loginForm}>
                             <input
@@ -145,21 +217,34 @@ export default function AdminPage() {
                     <Link href="/" className={styles.logo}>
                         ZAVISTONE<span className={styles.redDot}>.</span>
                     </Link>
-                    <span className={styles.headerTitle}>Content Manager</span>
+                    <span className={styles.headerTitle}>Intelligence OS Foundation (Phase 1)</span>
                 </div>
             </header>
 
             <div className={styles.container}>
                 <div className={styles.titleRow}>
-                    <h1 className={styles.title}>글 관리</h1>
-                    <Link href="/admin/upload" className={styles.newBtn}>
-                        + 새 글 작성
-                    </Link>
+                    <div>
+                        <h1 className={styles.title}>Content Management Workflow</h1>
+                        <p className={styles.subtitle}>Status Control & Metadata Sync</p>
+                    </div>
+                    <div className={styles.btnGroup}>
+                        <button
+                            onClick={handleSync}
+                            className={styles.syncBtn}
+                            disabled={syncing}
+                        >
+                            {syncing ? 'Syncing...' : '🔄 Sync MDX ↔ DB'}
+                        </button>
+                        <Link href="/admin/upload" className={styles.newBtn}>
+                            + 새 글 작성
+                        </Link>
+                    </div>
                 </div>
 
-                {error && <p className={styles.error}>{error}</p>}
+                {message && <div className={styles.successMsg}>{message}</div>}
+                {error && <div className={styles.errorMsg}>{error}</div>}
 
-                {loading ? (
+                {loading && !syncing ? (
                     <div className={styles.loading}>불러오는 중...</div>
                 ) : posts.length === 0 ? (
                     <div className={styles.empty}>
@@ -171,32 +256,77 @@ export default function AdminPage() {
                 ) : (
                     <div className={styles.postList}>
                         {posts.map((post) => {
-                            const slug = post.name.replace(/\.(mdx?|md)$/, '');
                             return (
-                                <div key={post.name} className={styles.postItem}>
+                                <div key={post.slug} className={styles.postItem}>
                                     <div className={styles.postInfo}>
-                                        <span className={styles.postName}>{post.name}</span>
-                                        <Link
-                                            href={`/market-views/${slug}`}
-                                            className={styles.viewLink}
-                                            target="_blank"
-                                        >
-                                            보기 ↗
-                                        </Link>
+                                        <div className={styles.postTitleRow}>
+                                            <span className={styles.postName}>{post.title}</span>
+                                            <span className={`${styles.statusBadge} ${styles[post.status || 'published']}`}>
+                                                {(post.status || 'published').toUpperCase()}
+                                            </span>
+                                        </div>
+                                        <div className={styles.postMeta}>
+                                            <span>Category: {post.category || 'Research'}</span>
+                                            {typeof post.opportunity_score === 'number' && (
+                                                <span>Score: {post.opportunity_score} pts</span>
+                                            )}
+                                            <Link
+                                                href={`/market-views/${post.slug}`}
+                                                className={styles.viewLink}
+                                                target="_blank"
+                                            >
+                                                VIEW ↗
+                                            </Link>
+                                        </div>
                                     </div>
+
+                                    {/* Workflow Controls: VIEW, EDIT, REVIEW, APPROVE, REJECT, ARCHIVE */}
                                     <div className={styles.postActions}>
-                                        <Link
-                                            href={`/admin/edit/${slug}`}
-                                            className={styles.editBtn}
-                                        >
-                                            수정
-                                        </Link>
-                                        <button
-                                            onClick={() => handleDelete(post)}
-                                            className={`${styles.deleteBtn} ${deleteConfirm === post.name ? styles.confirm : ''}`}
-                                        >
-                                            {deleteConfirm === post.name ? '확인' : '삭제'}
-                                        </button>
+                                        <div className={styles.workflowGroup}>
+                                            <button
+                                                onClick={() => handleStatusUpdate(post.slug, 'review')}
+                                                className={`${styles.actionChip} ${post.status === 'review' ? styles.activeChip : ''}`}
+                                                title="REVIEW"
+                                            >
+                                                REVIEW
+                                            </button>
+                                            <button
+                                                onClick={() => handleStatusUpdate(post.slug, 'approved')}
+                                                className={`${styles.actionChip} ${post.status === 'approved' ? styles.activeChip : ''}`}
+                                                title="APPROVE"
+                                            >
+                                                APPROVE
+                                            </button>
+                                            <button
+                                                onClick={() => handleStatusUpdate(post.slug, 'draft')}
+                                                className={`${styles.actionChip} ${post.status === 'draft' ? styles.activeChip : ''}`}
+                                                title="REJECT (To Draft)"
+                                            >
+                                                REJECT
+                                            </button>
+                                            <button
+                                                onClick={() => handleStatusUpdate(post.slug, 'archived')}
+                                                className={`${styles.actionChip} ${post.status === 'archived' ? styles.activeChip : ''}`}
+                                                title="ARCHIVE"
+                                            >
+                                                ARCHIVE
+                                            </button>
+                                        </div>
+
+                                        <div className={styles.editGroup}>
+                                            <Link
+                                                href={`/admin/edit/${post.slug}`}
+                                                className={styles.editBtn}
+                                            >
+                                                EDIT
+                                            </Link>
+                                            <button
+                                                onClick={() => handleDelete(post)}
+                                                className={`${styles.deleteBtn} ${deleteConfirm === post.slug ? styles.confirm : ''}`}
+                                            >
+                                                {deleteConfirm === post.slug ? '확인' : '삭제'}
+                                            </button>
+                                        </div>
                                     </div>
                                 </div>
                             );

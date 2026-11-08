@@ -76,7 +76,7 @@ export default function ContactPage() {
                                 {/* Netlify hidden fields */}
                                 <input type="hidden" name="form-name" value="contact" />
                                 <p className={styles.hidden}>
-                                    <label>Don't fill this out: <input name="bot-field" /></label>
+                                    <label>Don&apos;t fill this out: <input name="bot-field" /></label>
                                 </p>
 
                                 <div className={styles.formGrid}>

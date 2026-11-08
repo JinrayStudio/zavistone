@@ -1,74 +1,107 @@
+import Link from 'next/link';
 import ReportCard from '@/components/ReportCard';
+import { getSignals } from '@/lib/signals';
 import styles from './page.module.css';
 
-// Sample report data
+// Sample fallback report data
 const reports = [
     {
-        id: 'digital-asset-outlook-2024',
-        title: 'Digital Asset Outlook: Navigating the 2024 Landscape',
-        category: 'Market Analysis',
-        date: 'Jan 15, 2024',
-        summary: 'A comprehensive analysis of emerging trends in digital assets, including institutional adoption patterns and regulatory developments across major markets.',
+        id: 'intelligence-standard-2026',
+        title: 'The Ascendance of the Intelligence Standard and Financialization of Compute',
+        category: 'Strategic Alpha',
+        date: 'FEB 02, 2026',
+        summary: 'Strategic intelligence on the transition from Labor-Capital to Intelligence-Compute production model. Analysis of Compute as a reserve asset class.',
         isPremium: true,
     },
     {
-        id: 'ai-infrastructure-investment',
-        title: 'AI Infrastructure: The Hidden Investment Opportunity',
-        category: 'Sector Deep Dive',
-        date: 'Jan 8, 2024',
-        summary: 'Exploring the critical infrastructure layer powering the AI revolution—from data centers to specialized semiconductors.',
+        id: 'ai-transition',
+        title: 'The Sovereign AI Moat and Infrastructure Real Estate',
+        category: 'Infrastructure',
+        date: 'JAN 28, 2026',
+        summary: 'Deep dive into specialized GPU data center clusters and sovereign compute mandates shaping capital flows.',
         isPremium: true,
     },
     {
-        id: 'emerging-market-fintech',
-        title: 'Emerging Market Fintech: Southeast Asia Focus',
-        category: 'Regional Report',
-        date: 'Dec 20, 2023',
-        summary: 'Analysis of fintech adoption and investment opportunities across Southeast Asian markets, with spotlight on Indonesia and Vietnam.',
-        isPremium: false,
-    },
-    {
-        id: 'sustainable-investing-framework',
-        title: 'Building a Sustainable Investing Framework',
-        category: 'Strategy',
-        date: 'Dec 12, 2023',
-        summary: 'Our proprietary framework for evaluating ESG factors in portfolio construction without sacrificing returns.',
-        isPremium: false,
-    },
-    {
-        id: 'defi-protocols-analysis',
-        title: 'DeFi Protocols: Risk Assessment Methodology',
-        category: 'Technical Analysis',
-        date: 'Nov 28, 2023',
-        summary: 'A rigorous approach to evaluating decentralized finance protocols, including smart contract risk, liquidity analysis, and governance structures.',
-        isPremium: true,
-    },
-    {
-        id: 'macro-outlook-q1-2024',
-        title: 'Macro Outlook Q1 2024: Rates, Inflation, and Growth',
-        category: 'Macro',
-        date: 'Nov 15, 2023',
-        summary: 'Quarterly macroeconomic outlook examining the interplay between central bank policy, inflation trends, and global growth prospects.',
+        id: 'vaso-infrastructure',
+        title: 'VASO Infrastructure: Enterprise Evidence Management Framework',
+        category: 'Technology',
+        date: 'JAN 20, 2026',
+        summary: 'Compliance solutions and automated audit trails powering institutional digital asset adoption.',
         isPremium: false,
     },
 ];
 
-const categories = ['All', 'Market Analysis', 'Sector Deep Dive', 'Regional Report', 'Strategy', 'Technical Analysis', 'Macro'];
+const categories = ['All', 'Strategic Alpha', 'Infrastructure', 'AI & Compute', 'Macro Economy', 'Digital Assets'];
 
-export default function IntelligencePage() {
+export default async function IntelligencePage() {
+    // Fetch live selected signals
+    let liveSignals = await getSignals('selected', 6);
+    if (liveSignals.length === 0) {
+        const allSignals = await getSignals(undefined, 6);
+        liveSignals = allSignals.filter((s) => s.total_score >= 65);
+    }
+
     return (
         <div className={styles.page}>
-            {/* Hero */}
+            {/* Header / Hero Banner */}
             <section className={styles.hero}>
                 <div className={styles.container}>
-                    <h1 className={styles.title}>Intelligence</h1>
+                    <div className={styles.betaBadge}>Zavistone Intelligence — Beta</div>
+                    <h1 className={styles.title}>Global Signal Radar</h1>
                     <p className={styles.subtitle}>
-                        Premium research and analysis for discerning investors
+                        Zavistone monitors global information and identifies signals worth watching.
                     </p>
                 </div>
             </section>
 
-            {/* Filters */}
+            {/* Live Signals Section */}
+            <section className={styles.signalsSection}>
+                <div className={styles.container}>
+                    <div className={styles.sectionHeader}>
+                        <h2 className={styles.sectionTitle}>Real-Time Market Signals</h2>
+                        <span className={styles.liveIndicator}>● LIVE FEED</span>
+                    </div>
+
+                    {liveSignals.length === 0 ? (
+                        <div className={styles.noSignals}>
+                            <p>No active signals detected today. Run scan via Admin panel.</p>
+                        </div>
+                    ) : (
+                        <div className={styles.signalsGrid}>
+                            {liveSignals.map((signal) => {
+                                const isHigh = signal.total_score >= 80;
+                                return (
+                                    <div key={signal.dedupe_key} className={styles.signalCard}>
+                                        <div className={styles.cardHeader}>
+                                            <span className={`${styles.scorePill} ${isHigh ? styles.highPill : styles.watchPill}`}>
+                                                {signal.total_score} PTS • {isHigh ? 'HIGH SIGNAL' : 'WATCH'}
+                                            </span>
+                                            <span className={styles.sourceTag}>{signal.source_name}</span>
+                                        </div>
+
+                                        <h3 className={styles.signalTitle}>{signal.title}</h3>
+                                        <p className={styles.signalDesc}>{signal.summary}</p>
+
+                                        <div className={styles.cardFooter}>
+                                            <span className={styles.category}>{signal.category}</span>
+                                            <a
+                                                href={signal.source_url}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                className={styles.sourceLink}
+                                            >
+                                                View Source ↗
+                                            </a>
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    )}
+                </div>
+            </section>
+
+            {/* Category Filters */}
             <section className={styles.filters}>
                 <div className={styles.container}>
                     <div className={styles.categoryList}>
@@ -84,9 +117,10 @@ export default function IntelligencePage() {
                 </div>
             </section>
 
-            {/* Reports Grid */}
+            {/* Strategic Reports Grid */}
             <section className={styles.reports}>
                 <div className={styles.container}>
+                    <h2 className={styles.sectionTitle}>Featured Research & Reports</h2>
                     <div className={styles.grid}>
                         {reports.map((report) => (
                             <ReportCard key={report.id} {...report} />
@@ -99,11 +133,11 @@ export default function IntelligencePage() {
             <section className={styles.cta}>
                 <div className={styles.container}>
                     <div className={styles.ctaContent}>
-                        <h2 className={styles.ctaTitle}>Unlock Premium Insights</h2>
+                        <h2 className={styles.ctaTitle}>Unlock Institutional Insights</h2>
                         <p className={styles.ctaText}>
-                            Get exclusive access to our full research library and real-time market intelligence.
+                            Get direct access to Zavistone proprietary research library and custom signal alerts.
                         </p>
-                        <a href="/contact" className={styles.ctaBtn}>Request Access</a>
+                        <Link href="/contact" className={styles.ctaBtn}>Request Access</Link>
                     </div>
                 </div>
             </section>
