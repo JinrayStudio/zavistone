@@ -1,0 +1,300 @@
+.wrapper {
+  min-height: 100vh;
+  background-color: var(--zavi-black);
+  color: var(--zavi-ivory);
+}
+
+.main {
+  padding-top: 76px;
+}
+
+/* Hero */
+.heroSection {
+  padding: 5.5rem 0 4.5rem;
+  background: linear-gradient(180deg, var(--zavi-black) 0%, var(--zavi-obsidian) 100%);
+  border-bottom: 1px solid var(--zavi-border);
+}
+
+.heroContent {
+  max-width: 800px;
+}
+
+.heroTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #FFFFFF;
+  margin-bottom: 1.25rem;
+}
+
+.heroSubtitle {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--zavi-ivory-muted);
+}
+
+/* Synergies Section */
+.synergySection {
+  padding: 5rem 0;
+  background-color: var(--zavi-black);
+  border-bottom: 1px solid var(--zavi-border);
+}
+
+.synergyBox {
+  background: linear-gradient(135deg, rgba(20, 20, 26, 0.7) 0%, rgba(10, 10, 14, 0.8) 100%);
+  border: 1px solid var(--zavi-border-gold);
+  border-radius: 4px;
+  padding: 3.5rem 2.5rem;
+}
+
+@media (min-width: 900px) {
+  .synergyBox {
+    padding: 4rem;
+  }
+}
+
+.synergyHeader {
+  max-width: 700px;
+  margin-bottom: 3.5rem;
+}
+
+.synergyTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  font-weight: 600;
+  color: #FFFFFF;
+  margin-bottom: 0.75rem;
+}
+
+.synergyDesc {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--zavi-ivory-muted);
+}
+
+.synergyDiagram {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .synergyDiagram {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
+.diagramNode {
+  flex: 1;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--zavi-border);
+  padding: 1.75rem 1.5rem;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.nodeLabel {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--zavi-gold);
+}
+
+.nodeName {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.nodeRole {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--zavi-ivory-muted);
+}
+
+.diagramArrow {
+  color: var(--zavi-gold);
+  font-size: 1.2rem;
+  opacity: 0.6;
+}
+
+@media (max-width: 899px) {
+  .diagramArrow {
+    transform: rotate(90deg);
+  }
+}
+
+/* Pillars List */
+.pillarsDetailSection {
+  padding: 6.5rem 0;
+  background-color: var(--zavi-obsidian);
+  border-bottom: 1px solid var(--zavi-border);
+}
+
+.pillarsList {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.pillarDetailCard {
+  padding: 3rem 2rem;
+  scroll-margin-top: 100px;
+}
+
+@media (min-width: 768px) {
+  .pillarDetailCard {
+    padding: 3.5rem 3rem;
+  }
+}
+
+.pillarTopRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .pillarTopRow {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.pillarMeta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pillarNumber {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--zavi-gold);
+}
+
+.pillarBadge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--zavi-gold);
+  background: rgba(197, 168, 128, 0.08);
+  border: 1px solid var(--zavi-border-gold);
+  padding: 0.2rem 0.6rem;
+  border-radius: 2px;
+}
+
+.pillarTagline {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--zavi-text-dim);
+}
+
+.pillarName {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.5vw, 2.7rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 1rem;
+}
+
+.pillarDescription {
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--zavi-ivory-soft);
+  max-width: 900px;
+  margin-bottom: 2.25rem;
+}
+
+.capabilitiesContainer {
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--zavi-border);
+  padding: 1.75rem 2rem;
+  border-radius: 4px;
+  margin-bottom: 2.5rem;
+}
+
+.capabilitiesTitle {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--zavi-gold);
+  margin-bottom: 1.25rem;
+}
+
+.capabilitiesList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+
+@media (min-width: 768px) {
+  .capabilitiesList {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.capabilitiesList li {
+  font-size: 0.9rem;
+  color: var(--zavi-ivory-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.capDot {
+  color: var(--zavi-gold);
+  font-size: 0.75rem;
+}
+
+.pillarFooter {
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* CTA */
+.ctaSection {
+  padding: 6.5rem 0;
+  background: linear-gradient(180deg, var(--zavi-black) 0%, #050507 100%);
+  text-align: center;
+}
+
+.ctaBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ctaTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 1rem;
+}
+
+.ctaDesc {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--zavi-ivory-muted);
+  max-width: 600px;
+  margin-bottom: 2.25rem;
+}

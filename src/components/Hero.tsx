@@ -75,17 +75,17 @@ export default function Hero() {
                 {/* Left - Brand */}
                 <div className={styles.brandSection}>
                     <h1 className={styles.brandName}>ZAVISTONE</h1>
-                    <p className={styles.brandSub}>ZAVISTONE CAPITAL</p>
+                    <p className={styles.brandSub}>GLOBAL VENTURE STUDIO</p>
                 </div>
 
-                {/* Right - CEO & Tagline */}
+                {/* Right - Founder & Tagline */}
                 <div className={styles.infoSection}>
                     <div className={styles.ceoInfo}>
-                        <span className={styles.ceoName}>Steve</span>
-                        <span className={styles.ceoTitle}>Chairman & CEO</span>
+                        <span className={styles.ceoName}>JINRAY</span>
+                        <span className={styles.ceoTitle}>Founder & Creative Director</span>
                     </div>
-                    <h2 className={styles.tagline}>DECODING REALITY, HARDENING VALUE</h2>
-                    <a href="/contact" className={styles.ctaButton}>REQUEST ACCESS</a>
+                    <h2 className={styles.tagline}>BUILDING A LEGACY BEYOND BORDERS</h2>
+                    <a href="/contact" className={styles.ctaButton}>INITIATE INQUIRY</a>
                 </div>
             </div>
         </section>

@@ -1,0 +1,245 @@
+.wrapper {
+  min-height: 100vh;
+  background-color: var(--zavi-black);
+  color: var(--zavi-ivory);
+}
+
+.main {
+  padding-top: 76px;
+}
+
+/* Hero */
+.heroSection {
+  padding: 5.5rem 0 4rem;
+  background: linear-gradient(180deg, var(--zavi-black) 0%, var(--zavi-obsidian) 100%);
+  border-bottom: 1px solid var(--zavi-border);
+}
+
+.heroContent {
+  max-width: 800px;
+}
+
+.heroTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #FFFFFF;
+  margin-bottom: 1.25rem;
+}
+
+.heroSubtitle {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--zavi-ivory-muted);
+}
+
+.journalListSection {
+  padding: 4rem 0 6.5rem;
+  background-color: var(--zavi-black);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+/* Filter Section */
+.filterSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 3.5rem;
+}
+
+@media (min-width: 800px) {
+  .filterSection {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--zavi-border);
+  padding: 0.65rem 1rem;
+  border-radius: 4px;
+  width: 100%;
+  max-width: 380px;
+}
+
+.searchIcon {
+  width: 18px;
+  height: 18px;
+  color: var(--zavi-text-dim);
+  flex-shrink: 0;
+}
+
+.searchInput {
+  background: transparent;
+  border: none;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  width: 100%;
+  outline: none;
+}
+
+.searchInput::placeholder {
+  color: var(--zavi-text-dim);
+}
+
+.clearSearchBtn {
+  background: transparent;
+  border: none;
+  color: var(--zavi-text-dim);
+  cursor: pointer;
+  font-size: 0.8rem;
+  padding: 0.2rem;
+}
+
+.categoryTabs {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  scrollbar-width: none;
+}
+
+.catTab {
+  background: transparent;
+  border: 1px solid var(--zavi-border);
+  color: var(--zavi-ivory-muted);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.5rem 1rem;
+  border-radius: 2px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.catTab:hover {
+  color: #FFFFFF;
+  border-color: var(--zavi-border-gold);
+}
+
+.catTabActive {
+  background: var(--zavi-gold);
+  border-color: var(--zavi-gold);
+  color: #08080A;
+}
+
+/* Posts Grid */
+.postsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .postsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.postCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.5rem;
+}
+
+.postCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.postCategory {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--zavi-gold);
+}
+
+.postDate {
+  font-size: 0.75rem;
+  color: var(--zavi-text-dim);
+}
+
+.postTitle {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 1rem;
+}
+
+.postTitle a {
+  color: #FFFFFF;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.postTitle a:hover {
+  color: var(--zavi-gold);
+}
+
+.postSummary {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--zavi-ivory-muted);
+  margin-bottom: 2rem;
+  flex-grow: 1;
+}
+
+.postCardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--zavi-border);
+  padding-top: 1.25rem;
+}
+
+.authorTag {
+  font-size: 0.75rem;
+  color: var(--zavi-text-dim);
+}
+
+.readMoreLink {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--zavi-gold);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: all 0.2s ease;
+}
+
+.readMoreLink:hover {
+  color: #FFFFFF;
+  transform: translateX(3px);
+}
+
+.noPosts {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 4rem;
+  color: var(--zavi-text-dim);
+  font-size: 1rem;
+}

@@ -1,0 +1,258 @@
+.wrapper {
+  min-height: 100vh;
+  background-color: var(--zavi-black);
+  color: var(--zavi-ivory);
+}
+
+.main {
+  padding-top: 76px;
+}
+
+/* Hero */
+.heroSection {
+  padding: 5.5rem 0 3.5rem;
+  background: linear-gradient(180deg, var(--zavi-black) 0%, var(--zavi-obsidian) 100%);
+}
+
+.heroContent {
+  max-width: 800px;
+}
+
+.heroTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #FFFFFF;
+  margin-bottom: 1.25rem;
+}
+
+.heroSubtitle {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--zavi-ivory-muted);
+}
+
+/* Filter Tabs */
+.filtersSection {
+  padding: 1.5rem 0;
+  background-color: var(--zavi-obsidian);
+  border-top: 1px solid var(--zavi-border);
+  border-bottom: 1px solid var(--zavi-border);
+  position: sticky;
+  top: 76px;
+  z-index: 100;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.filterTabs {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  scrollbar-width: none;
+}
+
+.filterTabs::-webkit-scrollbar {
+  display: none;
+}
+
+.filterBtn {
+  background: transparent;
+  border: 1px solid var(--zavi-border);
+  color: var(--zavi-ivory-muted);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.5rem 1.1rem;
+  border-radius: 2px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.filterBtn:hover {
+  color: #FFFFFF;
+  border-color: var(--zavi-border-gold);
+}
+
+.filterBtnActive {
+  background: var(--zavi-gold);
+  border-color: var(--zavi-gold);
+  color: #08080A;
+}
+
+/* Ventures Grid */
+.venturesSection {
+  padding: 5rem 0 6.5rem;
+  background-color: var(--zavi-black);
+  border-bottom: 1px solid var(--zavi-border);
+}
+
+.venturesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .venturesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .venturesGrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.ventureCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.25rem;
+  scroll-margin-top: 140px;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+}
+
+.categoryMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.categoryName {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--zavi-gold);
+}
+
+.leadTag {
+  font-size: 0.7rem;
+  color: var(--zavi-text-dim);
+}
+
+.statusBadge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+
+.statusActive {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #34d399;
+}
+
+.statusDev {
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #fbbf24;
+}
+
+.ventureName {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 0.85rem;
+}
+
+.ventureDesc {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--zavi-ivory-muted);
+  margin-bottom: 1.75rem;
+  flex-grow: 1;
+}
+
+.tagsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 2rem;
+}
+
+.tagPill {
+  font-size: 0.68rem;
+  color: var(--zavi-text-dim);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--zavi-border-subtle);
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--zavi-border);
+  padding-top: 1.25rem;
+}
+
+.thesisLink {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--zavi-gold);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: all 0.2s ease;
+}
+
+.thesisLink:hover {
+  color: #FFFFFF;
+  transform: translateX(3px);
+}
+
+.yearTag {
+  font-size: 0.75rem;
+  color: var(--zavi-text-dim);
+}
+
+/* CTA */
+.ctaSection {
+  padding: 6.5rem 0;
+  background: linear-gradient(180deg, var(--zavi-black) 0%, #050507 100%);
+  text-align: center;
+}
+
+.ctaBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ctaTitle {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 1rem;
+}
+
+.ctaDesc {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--zavi-ivory-muted);
+  max-width: 600px;
+  margin-bottom: 2.25rem;
+}

@@ -1,4 +1,4 @@
-// SEO & JSON-LD Structured Data Helpers
+// SEO & JSON-LD Structured Data Helpers for Zavistone Global Digital Venture Studio
 
 export const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://zavistone.com';
 
@@ -23,11 +23,18 @@ export function getCanonicalUrl(path: string = ''): string {
 export function getOrganizationSchema() {
     return {
         '@context': 'https://schema.org',
-        '@type': 'FinancialService',
-        name: 'Zavistone Asset Management',
+        '@type': 'Organization',
+        name: 'Zavistone',
+        legalName: 'Zavistone Digital Venture Studio',
         url: BASE_URL,
         logo: `${BASE_URL}/logo.png`,
-        description: 'Zavistone transforms insights into digital assets. A digital asset platform powering the AI economy.',
+        description: 'Global digital venture studio founded by JINRAY. Building a legacy beyond borders by turning ideas into assets and experiences into value across Searfit, Jinray Studio, Zavistone Intelligence, and Digital Ventures.',
+        founder: {
+            '@type': 'Person',
+            name: 'JINRAY',
+            jobTitle: 'Founder & Creative Director',
+        },
+        slogan: 'BUILDING A LEGACY BEYOND BORDERS. Ideas into Assets. Experiences into Value.',
         sameAs: [
             'https://twitter.com/zavistone',
             'https://linkedin.com/company/zavistone',
@@ -40,11 +47,12 @@ export function getWebsiteSchema() {
     return {
         '@context': 'https://schema.org',
         '@type': 'WebSite',
-        name: 'Zavistone Platform',
+        name: 'Zavistone',
+        alternateName: 'Zavistone Global Venture Studio',
         url: BASE_URL,
         potentialAction: {
             '@type': 'SearchAction',
-            target: `${BASE_URL}/search?q={search_term_string}`,
+            target: `${BASE_URL}/journal?q={search_term_string}`,
             'query-input': 'required name=search_term_string',
         },
     };
@@ -52,7 +60,7 @@ export function getWebsiteSchema() {
 
 // Article JSON-LD Schema
 export function getArticleSchema(props: SEOProps) {
-    const canonical = getCanonicalUrl(props.slug ? `/market-views/${props.slug}` : '');
+    const canonical = getCanonicalUrl(props.slug ? `/journal/${props.slug}` : '');
 
     return {
         '@context': 'https://schema.org',
@@ -69,12 +77,12 @@ export function getArticleSchema(props: SEOProps) {
         dateModified: props.updatedAt || props.publishedAt || new Date().toISOString(),
         author: {
             '@type': 'Organization',
-            name: props.author || 'Zavistone Research',
+            name: props.author || 'Zavistone Intelligence',
             url: BASE_URL,
         },
         publisher: {
             '@type': 'Organization',
-            name: 'Zavistone Asset Management',
+            name: 'Zavistone',
             logo: {
                 '@type': 'ImageObject',
                 url: `${BASE_URL}/logo.png`,

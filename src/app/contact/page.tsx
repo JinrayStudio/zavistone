@@ -1,195 +1,208 @@
 'use client';
 
 import { useState } from 'react';
+import Header from '@/components/Header';
+import Footer from '@/components/Footer';
+import { useLanguage } from '@/context/LanguageContext';
 import styles from './page.module.css';
 
 export default function ContactPage() {
-    const [formData, setFormData] = useState({
+  const { t } = useLanguage();
+  const [formState, setFormState] = useState({
+    name: '',
+    email: '',
+    company: '',
+    inquiryType: 'partnership',
+    message: '',
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    // Simulate clean form handling / API submission
+    setTimeout(() => {
+      setIsSubmitting(false);
+      setIsSuccess(true);
+      setFormState({
         name: '',
         email: '',
         company: '',
-        subject: '',
+        inquiryType: 'partnership',
         message: '',
-    });
-    const [isSubmitting, setIsSubmitting] = useState(false);
-    const [isSubmitted, setIsSubmitted] = useState(false);
+      });
+    }, 800);
+  };
 
-    const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-        const { name, value } = e.target;
-        setFormData(prev => ({ ...prev, [name]: value }));
-    };
+  return (
+    <div className={styles.wrapper}>
+      <Header />
 
-    const handleSubmit = async (e: React.FormEvent) => {
-        e.preventDefault();
-        setIsSubmitting(true);
+      <main className={styles.main}>
+        {/* ================================================
+            PAGE HERO
+            ================================================ */}
+        <section className={styles.heroSection}>
+          <div className="zavi-container">
+            <div className={styles.heroContent}>
+              <span className="zavi-eyebrow">{t.contact.eyebrow}</span>
+              <h1 className={styles.heroTitle}>{t.contact.title}</h1>
+              <p className={styles.heroSubtitle}>{t.contact.subtitle}</p>
+            </div>
+          </div>
+        </section>
 
-        // Simulate form submission (Netlify Forms will handle this in production)
-        await new Promise(resolve => setTimeout(resolve, 1000));
-
-        setIsSubmitting(false);
-        setIsSubmitted(true);
-    };
-
-    return (
-        <div className={styles.page}>
-            {/* Hero */}
-            <section className={styles.hero}>
-                <div className={styles.container}>
-                    <h1 className={styles.title}>Contact</h1>
-                    <p className={styles.subtitle}>
-                        Connect with our team for investment inquiries and partnership opportunities
-                    </p>
-                </div>
-            </section>
-
-            {/* Contact Form */}
-            <section className={styles.formSection}>
-                <div className={styles.container}>
-                    <div className={styles.formWrapper}>
-                        {isSubmitted ? (
-                            <div className={styles.success}>
-                                <div className={styles.successIcon}>✓</div>
-                                <h2 className={styles.successTitle}>Message Sent</h2>
-                                <p className={styles.successText}>
-                                    Thank you for reaching out. Our team will review your inquiry
-                                    and respond within 2-3 business days.
-                                </p>
-                                <button
-                                    className={styles.resetBtn}
-                                    onClick={() => {
-                                        setIsSubmitted(false);
-                                        setFormData({ name: '', email: '', company: '', subject: '', message: '' });
-                                    }}
-                                >
-                                    Send Another Message
-                                </button>
-                            </div>
-                        ) : (
-                            <form
-                                className={styles.form}
-                                onSubmit={handleSubmit}
-                                name="contact"
-                                method="POST"
-                                data-netlify="true"
-                                netlify-honeypot="bot-field"
-                            >
-                                {/* Netlify hidden fields */}
-                                <input type="hidden" name="form-name" value="contact" />
-                                <p className={styles.hidden}>
-                                    <label>Don&apos;t fill this out: <input name="bot-field" /></label>
-                                </p>
-
-                                <div className={styles.formGrid}>
-                                    <div className={styles.formGroup}>
-                                        <label htmlFor="name" className={styles.label}>Name *</label>
-                                        <input
-                                            type="text"
-                                            id="name"
-                                            name="name"
-                                            value={formData.name}
-                                            onChange={handleChange}
-                                            required
-                                            className={styles.input}
-                                            placeholder="Your full name"
-                                        />
-                                    </div>
-
-                                    <div className={styles.formGroup}>
-                                        <label htmlFor="email" className={styles.label}>Email *</label>
-                                        <input
-                                            type="email"
-                                            id="email"
-                                            name="email"
-                                            value={formData.email}
-                                            onChange={handleChange}
-                                            required
-                                            className={styles.input}
-                                            placeholder="your@email.com"
-                                        />
-                                    </div>
-
-                                    <div className={styles.formGroup}>
-                                        <label htmlFor="company" className={styles.label}>Company</label>
-                                        <input
-                                            type="text"
-                                            id="company"
-                                            name="company"
-                                            value={formData.company}
-                                            onChange={handleChange}
-                                            className={styles.input}
-                                            placeholder="Your company name"
-                                        />
-                                    </div>
-
-                                    <div className={styles.formGroup}>
-                                        <label htmlFor="subject" className={styles.label}>Subject *</label>
-                                        <select
-                                            id="subject"
-                                            name="subject"
-                                            value={formData.subject}
-                                            onChange={handleChange}
-                                            required
-                                            className={styles.select}
-                                        >
-                                            <option value="">Select an inquiry type</option>
-                                            <option value="investment">Investment Inquiry</option>
-                                            <option value="partnership">Partnership Opportunity</option>
-                                            <option value="intelligence">Intelligence Access</option>
-                                            <option value="media">Media Inquiry</option>
-                                            <option value="other">Other</option>
-                                        </select>
-                                    </div>
-                                </div>
-
-                                <div className={styles.formGroup}>
-                                    <label htmlFor="message" className={styles.label}>Message *</label>
-                                    <textarea
-                                        id="message"
-                                        name="message"
-                                        value={formData.message}
-                                        onChange={handleChange}
-                                        required
-                                        className={styles.textarea}
-                                        placeholder="Tell us about your inquiry..."
-                                        rows={6}
-                                    />
-                                </div>
-
-                                <button
-                                    type="submit"
-                                    className={styles.submitBtn}
-                                    disabled={isSubmitting}
-                                >
-                                    {isSubmitting ? 'Sending...' : 'Send Message'}
-                                </button>
-                            </form>
-                        )}
+        {/* ================================================
+            FORM & CONTACT DETAILS GRID
+            ================================================ */}
+        <section className={styles.contactSection}>
+          <div className="zavi-container">
+            <div className={styles.contactGrid}>
+              {/* Form Column */}
+              <div className={`${styles.formCard} zavi-card`}>
+                {isSuccess ? (
+                  <div className={styles.successState}>
+                    <span className={styles.successIcon}>✓</span>
+                    <h2 className={styles.successTitle}>{t.contact.formSuccessTitle}</h2>
+                    <p className={styles.successDesc}>{t.contact.formSuccessDesc}</p>
+                    <button
+                      onClick={() => setIsSuccess(false)}
+                      className="zavi-btn-secondary"
+                    >
+                      Send Another Message
+                    </button>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit} className={styles.form}>
+                    <div className={styles.formGroup}>
+                      <label htmlFor="name" className={styles.label}>
+                        {t.contact.formName}
+                      </label>
+                      <input
+                        type="text"
+                        id="name"
+                        required
+                        value={formState.name}
+                        onChange={(e) => setFormState({ ...formState, name: e.target.value })}
+                        placeholder="Your full name"
+                        className={styles.input}
+                      />
                     </div>
 
-                    {/* Contact Info */}
-                    <div className={styles.info}>
-                        <div className={styles.infoCard}>
-                            <h3 className={styles.infoTitle}>Headquarters</h3>
-                            <p className={styles.infoText}>
-                                Seoul, South Korea<br />
-                                Gangnam District
-                            </p>
-                        </div>
-                        <div className={styles.infoCard}>
-                            <h3 className={styles.infoTitle}>Email</h3>
-                            <p className={styles.infoText}>
-                                <a href="mailto:contact@zavistone.com">contact@zavistone.com</a>
-                            </p>
-                        </div>
-                        <div className={styles.infoCard}>
-                            <h3 className={styles.infoTitle}>Response Time</h3>
-                            <p className={styles.infoText}>
-                                2-3 Business Days
-                            </p>
-                        </div>
+                    <div className={styles.formRow}>
+                      <div className={styles.formGroup}>
+                        <label htmlFor="email" className={styles.label}>
+                          {t.contact.formEmail}
+                        </label>
+                        <input
+                          type="email"
+                          id="email"
+                          required
+                          value={formState.email}
+                          onChange={(e) => setFormState({ ...formState, email: e.target.value })}
+                          placeholder="email@organization.com"
+                          className={styles.input}
+                        />
+                      </div>
+
+                      <div className={styles.formGroup}>
+                        <label htmlFor="company" className={styles.label}>
+                          {t.contact.formCompany}
+                        </label>
+                        <input
+                          type="text"
+                          id="company"
+                          value={formState.company}
+                          onChange={(e) => setFormState({ ...formState, company: e.target.value })}
+                          placeholder="Company / Fund name"
+                          className={styles.input}
+                        />
+                      </div>
                     </div>
+
+                    <div className={styles.formGroup}>
+                      <label htmlFor="inquiryType" className={styles.label}>
+                        {t.contact.formSubject}
+                      </label>
+                      <select
+                        id="inquiryType"
+                        value={formState.inquiryType}
+                        onChange={(e) => setFormState({ ...formState, inquiryType: e.target.value })}
+                        className={styles.select}
+                      >
+                        <option value="partnership">Strategic Venture Partnership</option>
+                        <option value="pitch">Venture Incubation & Syndication</option>
+                        <option value="intelligence">Zavistone Intelligence Access</option>
+                        <option value="studio">Jinray Studio Design Collaboration</option>
+                        <option value="general">General Executive Inquiry</option>
+                      </select>
+                    </div>
+
+                    <div className={styles.formGroup}>
+                      <label htmlFor="message" className={styles.label}>
+                        {t.contact.formMessage}
+                      </label>
+                      <textarea
+                        id="message"
+                        required
+                        rows={5}
+                        value={formState.message}
+                        onChange={(e) => setFormState({ ...formState, message: e.target.value })}
+                        placeholder="Please describe your initiative, objectives, or inquiry..."
+                        className={styles.textarea}
+                      />
+                    </div>
+
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="zavi-btn-primary"
+                    >
+                      {isSubmitting ? t.contact.formSending : t.contact.formSubmit} <span>→</span>
+                    </button>
+                  </form>
+                )}
+              </div>
+
+              {/* Info Column */}
+              <div className={styles.infoCol}>
+                <div className={`${styles.infoCard} zavi-card`}>
+                  <span className="zavi-eyebrow">Direct Channels</span>
+                  <h3 className={styles.infoCardTitle}>Executive Communications</h3>
+
+                  <div className={styles.infoItem}>
+                    <span className={styles.infoLabel}>{t.contact.directEmail}</span>
+                    <a href="mailto:contact@zavistone.com" className={styles.infoVal}>
+                      contact@zavistone.com
+                    </a>
+                  </div>
+
+                  <div className={styles.infoItem}>
+                    <span className={styles.infoLabel}>{t.contact.hqTitle}</span>
+                    <span className={styles.infoValText}>{t.contact.hqDesc}</span>
+                  </div>
+
+                  <div className={styles.infoItem}>
+                    <span className={styles.infoLabel}>Response Horizon</span>
+                    <span className={styles.infoValText}>Typically within 24 to 48 business hours</span>
+                  </div>
                 </div>
-            </section>
-        </div>
-    );
+
+                <div className={`${styles.manifestoNote} zavi-card`}>
+                  <p className={styles.noteQuote}>
+                    &ldquo;Building a legacy beyond borders requires deliberate alignment between visionary ideas, architectural precision, and computational execution.&rdquo;
+                  </p>
+                  <span className={styles.noteAuthor}>— JINRAY</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
+  );
 }

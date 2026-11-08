@@ -1,31 +1,15 @@
-/* Google Fonts - Playfair Display & Inter */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+@import '../styles/design-system.css';
 
-/* ================================================
-   CSS Variables - Zavistone Brand
-   ================================================ */
 :root {
-  /* Brand Colors */
-  --zavi-black: #000000;
-  --zavi-charcoal: #0a0a0c;
-  --zavi-surface: #111114;
-  --zavi-border: #1a1a1f;
-  --zavi-gray: #2a2a30;
-
-  /* Accent */
-  --zavi-red: #CC0000;
-  --zavi-red-light: #E60000;
-  --zavi-red-dark: #990000;
-
-  /* Text */
-  --zavi-white: #FFFFFF;
-  --zavi-light: #E0E0E0;
-  --zavi-muted: #888888;
-  --zavi-dim: #555555;
-
-  /* Fonts */
-  --font-serif: 'Playfair Display', Georgia, serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Legacy alias mappings for backwards compatibility */
+  --zavi-red: var(--zavi-crimson);
+  --zavi-red-light: var(--zavi-crimson-light);
+  --zavi-red-dark: #661217;
+  --zavi-white: var(--zavi-ivory);
+  --zavi-light: var(--zavi-ivory-soft);
+  --zavi-muted: var(--zavi-ivory-muted);
+  --zavi-dim: var(--zavi-text-dim);
 }
 
 /* ================================================

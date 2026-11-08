@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
             title: seoTitle,
             description: seoDesc,
             url: canonicalUrl,
-            siteName: 'Zavistone Asset Management',
+            siteName: 'Zavistone',
             type: 'article',
             publishedTime: post.published_at,
             modifiedTime: post.updated_at,
