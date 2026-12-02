@@ -1,70 +1,53 @@
 import { MetadataRoute } from 'next';
-import { getAllPosts } from '@/lib/posts';
 import { BASE_URL } from '@/lib/seo';
+import { getArticles, getServices, getVentures } from '@/lib/db';
 
-export default function sitemap(): MetadataRoute.Sitemap {
-    const posts = getAllPosts();
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [articles, services, ventures] = await Promise.all([
+    getArticles(undefined, false),
+    getServices(false),
+    getVentures(false),
+  ]);
 
-    // Journal URLs
-    const journalUrls: MetadataRoute.Sitemap = posts.map((post) => ({
-        url: `${BASE_URL}/journal/${post.slug}`,
-        lastModified: post.updated_at || post.published_at || new Date(),
-        changeFrequency: 'weekly',
-        priority: 0.8,
-    }));
+  const staticRoutes = [
+    '/',
+    '/opportunity/',
+    '/intelligence/',
+    '/without-borders/',
+    '/ventures/',
+    '/about/',
+    '/contact/',
+    '/privacy/',
+    '/terms/',
+    '/cookies/',
+    '/disclaimer/',
+  ].map((route) => ({
+    url: `${BASE_URL}${route}`,
+    lastModified: new Date(),
+    changeFrequency: 'weekly' as const,
+    priority: route === '/' ? 1.0 : 0.8,
+  }));
 
-    // Legacy market views URLs (preserved)
-    const marketViewUrls: MetadataRoute.Sitemap = posts.map((post) => ({
-        url: `${BASE_URL}/market-views/${post.slug}`,
-        lastModified: post.updated_at || post.published_at || new Date(),
-        changeFrequency: 'monthly',
-        priority: 0.6,
-    }));
+  const serviceRoutes = services.map((s) => ({
+    url: `${BASE_URL}/opportunity/${s.slug}/`,
+    lastModified: new Date(s.updated_at || Date.now()),
+    changeFrequency: 'monthly' as const,
+    priority: 0.75,
+  }));
 
-    const staticUrls: MetadataRoute.Sitemap = [
-        {
-            url: BASE_URL,
-            lastModified: new Date(),
-            changeFrequency: 'daily',
-            priority: 1.0,
-        },
-        {
-            url: `${BASE_URL}/about`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.8,
-        },
-        {
-            url: `${BASE_URL}/ecosystem`,
-            lastModified: new Date(),
-            changeFrequency: 'weekly',
-            priority: 0.9,
-        },
-        {
-            url: `${BASE_URL}/ventures`,
-            lastModified: new Date(),
-            changeFrequency: 'weekly',
-            priority: 0.9,
-        },
-        {
-            url: `${BASE_URL}/intelligence`,
-            lastModified: new Date(),
-            changeFrequency: 'daily',
-            priority: 0.95,
-        },
-        {
-            url: `${BASE_URL}/journal`,
-            lastModified: new Date(),
-            changeFrequency: 'daily',
-            priority: 0.9,
-        },
-        {
-            url: `${BASE_URL}/contact`,
-            lastModified: new Date(),
-            changeFrequency: 'monthly',
-            priority: 0.8,
-        },
-    ];
+  const ventureRoutes = ventures.map((v) => ({
+    url: `${BASE_URL}/ventures/${v.slug}/`,
+    lastModified: new Date(v.updated_at || Date.now()),
+    changeFrequency: 'monthly' as const,
+    priority: 0.75,
+  }));
 
-    return [...staticUrls, ...journalUrls, ...marketViewUrls];
+  const articleRoutes = articles.map((a) => ({
+    url: `${BASE_URL}/${a.section}/${a.slug}/`,
+    lastModified: new Date(a.updated_at || a.published_at || Date.now()),
+    changeFrequency: 'weekly' as const,
+    priority: 0.8,
+  }));
+
+  return [...staticRoutes, ...serviceRoutes, ...ventureRoutes, ...articleRoutes];
 }

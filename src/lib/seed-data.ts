@@ -1,0 +1,602 @@
+import {
+  PageBlock,
+  ServiceItem,
+  VentureItem,
+  OpportunityItem,
+  SiteSettings,
+  IntelligenceSource,
+  ArticleItem,
+} from './types/platform';
+
+const NOW = '2026-11-29T00:00:00.000Z';
+
+export const DEFAULT_SITE_SETTINGS: SiteSettings = {
+  brandName: 'ZAVISTONE',
+  positioning: 'Global Opportunity Intelligence',
+  slogan_en: 'Discover Opportunities. Build Without Borders.',
+  slogan_ko: '기회를 발견하고, 국경 없이 구축한다.',
+  mission_en:
+    'We explore emerging markets, validate business opportunities, and connect people and resources to turn ideas into action.',
+  mission_ko:
+    '글로벌 시장의 새로운 기회를 발견하고, 실제 사업 가능성을 검증하며, 사람과 자원을 연결하여 아이디어를 현실적인 비즈니스로 발전시킵니다.',
+  design: {
+    primaryColor: '#101827',
+    secondaryColor: '#17191D',
+    lightBgColor: '#F5F2EA',
+    accentColor: '#B9A77B',
+    neutralColor: '#A8A49B',
+    defaultLocale: 'en',
+  },
+  seo: {
+    siteTitle: 'ZAVISTONE | Global Opportunity Intelligence',
+    siteDescription:
+      'Discover Opportunities. Build Without Borders. We explore emerging markets, validate business opportunities, and connect people and resources to turn ideas into action.',
+    ogImage: '/logo.png',
+    twitterHandle: '@zavistone',
+  },
+  adsense: {
+    enabled: false,
+    publisher_id: '',
+    auto_ads: false,
+    ads_txt_content: '',
+    placements: [
+      {
+        id: 'ad-home-1',
+        name: 'Homepage Mid Banner',
+        page: 'home',
+        position: 'after_intelligence',
+        slot_id: '',
+        format: 'horizontal',
+        enabled: false,
+      },
+      {
+        id: 'ad-intel-list',
+        name: 'Intelligence List Mid',
+        page: 'intelligence',
+        position: 'list_mid',
+        slot_id: '',
+        format: 'auto',
+        enabled: false,
+      },
+      {
+        id: 'ad-intel-article',
+        name: 'Intelligence Article Bottom',
+        page: 'intelligence',
+        position: 'article_bottom',
+        slot_id: '',
+        format: 'rectangle',
+        enabled: false,
+      },
+      {
+        id: 'ad-wb-bottom',
+        name: 'Without Borders Bottom',
+        page: 'without-borders',
+        position: 'article_bottom',
+        slot_id: '',
+        format: 'horizontal',
+        enabled: false,
+      },
+    ],
+  },
+  menus: [
+    { id: 'm-home', label_en: 'HOME', label_ko: '홈', href: '/', visible: true, sort_order: 1 },
+    { id: 'm-opp', label_en: 'OPPORTUNITY', label_ko: '기회 발굴', href: '/opportunity/', visible: true, sort_order: 2 },
+    { id: 'm-intel', label_en: 'INTELLIGENCE', label_ko: '인텔리전스', href: '/intelligence/', visible: true, sort_order: 3 },
+    { id: 'm-wb', label_en: 'WITHOUT BORDERS', label_ko: '노마드 & 글로벌', href: '/without-borders/', visible: true, sort_order: 4 },
+    { id: 'm-ventures', label_en: 'VENTURES', label_ko: '벤처스', href: '/ventures/', visible: true, sort_order: 5 },
+    { id: 'm-about', label_en: 'ABOUT', label_ko: '소개', href: '/about/', visible: true, sort_order: 6 },
+    { id: 'm-contact', label_en: 'CONTACT', label_ko: '문의', href: '/contact/', visible: true, sort_order: 7 },
+  ],
+};
+
+export const DEFAULT_HOME_BLOCKS: PageBlock[] = [
+  {
+    id: 'blk-01-hero',
+    page_id: 'home',
+    block_type: 'hero',
+    sort_order: 1,
+    grid_span: 'full',
+    visible: true,
+    status: 'published',
+    title_en: 'Discover Opportunities. Build Without Borders.',
+    title_ko: '기회를 발견하고, 국경 없이 구축한다.',
+    subtitle_en: 'ZAVISTONE — GLOBAL OPPORTUNITY INTELLIGENCE',
+    subtitle_ko: 'ZAVISTONE — 글로벌 사업 기회 인텔리전스',
+    body_en:
+      'We explore emerging markets, validate business opportunities, and connect people and resources to turn ideas into action.',
+    body_ko:
+      '글로벌 시장의 새로운 기회를 발견하고, 실제 사업 가능성을 검증하며, 사람과 자원을 연결하여 아이디어를 현실적인 비즈니스로 발전시킵니다.',
+    cta_label_en: 'Explore Opportunities',
+    cta_label_ko: '사업 기회 탐색하기',
+    cta_href: '/opportunity/',
+    secondary_cta_label_en: 'Discover Our Insights',
+    secondary_cta_label_ko: '인사이트 살펴보기',
+    secondary_cta_href: '/intelligence/',
+    media_url: '/hero-bg.jpg',
+    style_settings: { paddingY: 'xl', align: 'left' },
+    revision: 1,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: 'blk-02-radar',
+    page_id: 'home',
+    block_type: 'opportunity_radar',
+    sort_order: 2,
+    grid_span: 'full',
+    visible: true,
+    status: 'published',
+    title_en: 'Opportunity Radar',
+    title_ko: '글로벌 기회 레이더',
+    subtitle_en: 'EVIDENCE-BASED OPPORTUNITY TRACKING',
+    subtitle_ko: '근거 기반 시장 기회 및 시그널',
+    body_en:
+      'Tracked market opportunities and verified intelligence signals evaluated with transparent, source-backed criteria.',
+    body_ko:
+      '출처가 검증된 시장 시그널과 투명한 평가 기준을 바탕으로 발굴된 글로벌 사업 기회 후보입니다.',
+    cta_label_en: 'View Opportunity Desk',
+    cta_label_ko: '기회 데스크 전체 보기',
+    cta_href: '/opportunity/',
+    style_settings: { paddingY: 'lg' },
+    revision: 1,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: 'blk-03-divisions',
+    page_id: 'home',
+    block_type: 'strategic_divisions',
+    sort_order: 3,
+    grid_span: 'full',
+    visible: true,
+    status: 'published',
+    title_en: 'Strategic Divisions',
+    title_ko: '핵심 사업 영역',
+    subtitle_en: 'GLOBAL BUSINESS ARCHITECTURE',
+    subtitle_ko: 'ZAVISTONE 글로벌 비즈니스 아키텍처',
+    body_en:
+      'An integrated architecture uniting market discovery, intelligence publishing, borderless operations, and venture execution.',
+    body_ko:
+      '시장 기회 발굴, 인텔리전스 발행, 국경 없는 사업 운영, 벤처 실행을 하나로 연결하는 독립 비즈니스 플랫폼입니다.',
+    style_settings: { paddingY: 'lg' },
+    revision: 1,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: 'blk-04-intelligence',
+    page_id: 'home',
+    block_type: 'intelligence_feed',
+    sort_order: 4,
+    grid_span: 'full',
+    visible: true,
+    status: 'published',
+    title_en: 'Latest Intelligence',
+    title_ko: '최신 글로벌 인텔리전스',
+    subtitle_en: 'GLOBAL MARKETS & EMERGING INDUSTRIES',
+    subtitle_ko: '글로벌 시장 · 신흥 산업 · AI · 기술 동향',
+    body_en:
+      'Editorial briefs, industry shifts, and structural analyses across global technology and digital economy.',
+    body_ko:
+      '글로벌 기술, AI, 산업 변화 및 디지털 경제에 대한 심층 에디토리얼 리포트입니다.',
+    cta_label_en: 'View All Intelligence',
+    cta_label_ko: '인텔리전스 전체 보기',
+    cta_href: '/intelligence/',
+    style_settings: { paddingY: 'lg' },
+    revision: 1,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: 'blk-05-services',
+    page_id: 'home',
+    block_type: 'service_grid',
+    sort_order: 5,
+    grid_span: 'full',
+    visible: true,
+    status: 'published',
+    title_en: 'Opportunity Services',
+    title_ko: '사업 기회 검증 & 연결 서비스',
+    subtitle_en: 'ADVISORY & VALIDATION',
+    subtitle_ko: '시장 조사 · 사업성 검증 · 전략적 파트너 연결',
+    body_en:
+      'Structured research and validation engagements designed to turn early hypotheses into executable market entry plans.',
+    body_ko:
+      '초기 아이디어를 실행 가능한 시장 진입 전략으로 전환하기 위한 체계적인 시장 조사 및 사업성 검증 서비스입니다.',
+    cta_label_en: 'Explore All Services',
+    cta_label_ko: '서비스 상세 보기',
+    cta_href: '/opportunity/',
+    style_settings: { paddingY: 'lg' },
+    revision: 1,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: 'blk-06-without-borders',
+    page_id: 'home',
+    block_type: 'without_borders',
+    sort_order: 6,
+    grid_span: 'full',
+    visible: true,
+    status: 'published',
+    title_en: 'Without Borders',
+    title_ko: 'Without Borders',
+    subtitle_en: 'WORK ANYWHERE · INDEPENDENT BUSINESS',
+    subtitle_ko: '국경 없는 비즈니스 & 디지털 노마드 인사이트',
+    body_en:
+      'Field notes and operational playbooks on building independent businesses and working across borders.',
+    body_ko:
+      '국경을 넘어 독립적으로 일하고 글로벌 비즈니스를 운영하는 실전 노트와 인사이트입니다.',
+    cta_label_en: 'Read Field Notes',
+    cta_label_ko: '전체 노트 보기',
+    cta_href: '/without-borders/',
+    style_settings: { paddingY: 'lg' },
+    revision: 1,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: 'blk-07-ventures',
+    page_id: 'home',
+    block_type: 'venture_grid',
+    sort_order: 7,
+    grid_span: 'full',
+    visible: true,
+    status: 'published',
+    title_en: 'Selected Ventures',
+    title_ko: '주요 벤처 포트폴리오',
+    subtitle_en: 'DIGITAL PRODUCTS & OPERATING VENTURES',
+    subtitle_ko: '검증된 기회를 실제 서비스로 구축하는 벤처 영역',
+    body_en:
+      'Independent digital media, creative studios, and software initiatives developed within the ZAVISTONE ecosystem.',
+    body_ko:
+      'ZAVISTONE 생태계 내에서 검증된 기회를 바탕으로 개발 및 운영 중인 독립 디지털 프로젝트입니다.',
+    cta_label_en: 'Explore Ventures',
+    cta_label_ko: '벤처 전체 보기',
+    cta_href: '/ventures/',
+    style_settings: { paddingY: 'lg' },
+    revision: 1,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: 'blk-08-adsense',
+    page_id: 'home',
+    block_type: 'adsense',
+    sort_order: 8,
+    grid_span: 'full',
+    visible: false,
+    status: 'published',
+    title_en: 'Sponsored Placement',
+    title_ko: '광고 영역',
+    subtitle_en: 'ADVERTISEMENT',
+    subtitle_ko: '광고',
+    body_en: '',
+    body_ko: '',
+    style_settings: { paddingY: 'sm' },
+    data: { placementId: 'ad-home-1' },
+    revision: 1,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: 'blk-09-newsletter',
+    page_id: 'home',
+    block_type: 'newsletter',
+    sort_order: 9,
+    grid_span: 'full',
+    visible: true,
+    status: 'published',
+    title_en: 'Global Opportunity Briefing',
+    title_ko: '글로벌 기회 브리핑 구독',
+    subtitle_en: 'NEWSLETTER',
+    subtitle_ko: '뉴스레터',
+    body_en:
+      'Receive curated emerging market signals, opportunity briefs, and independent business notes. Unsubscribe at any time.',
+    body_ko:
+      '엄선된 글로벌 시장 시그널, 사업 기회 리포트, 독립 비즈니스 노트를 이메일로 받아보세요. 언제든 구독을 취소할 수 있습니다.',
+    cta_label_en: 'Subscribe',
+    cta_label_ko: '구독 신청',
+    style_settings: { paddingY: 'lg' },
+    revision: 1,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+  {
+    id: 'blk-10-contact-cta',
+    page_id: 'home',
+    block_type: 'contact_cta',
+    sort_order: 10,
+    grid_span: 'full',
+    visible: true,
+    status: 'published',
+    title_en: 'Ready to Validate Your Next Global Move?',
+    title_ko: '다음 글로벌 비즈니스를 함께 검증할 준비가 되셨나요?',
+    subtitle_en: 'STRATEGIC INQUIRIES & PARTNERSHIPS',
+    subtitle_ko: '사업 기회 조사 · 검증 · 파트너십 문의',
+    body_en:
+      'Connect with ZAVISTONE for opportunity research, business validation sprints, or cross-border strategic connections.',
+    body_ko:
+      '시장 기회 조사, 사업성 검증 스프린트, 글로벌 파트너 연결 등 프로젝트 협력을 문의하세요.',
+    cta_label_en: 'Start a Conversation',
+    cta_label_ko: '문의하기',
+    cta_href: '/contact/',
+    style_settings: { paddingY: 'xl', align: 'center' },
+    revision: 1,
+    created_at: NOW,
+    updated_at: NOW,
+  },
+];
+
+export const DEFAULT_SERVICES: ServiceItem[] = [
+  {
+    id: 'srv-scan',
+    slug: 'scan',
+    name_en: 'Opportunity Scan',
+    name_ko: 'Opportunity Scan (글로벌 기회 조사)',
+    description_en:
+      'Structured global market & industry opportunity discovery report identifying customer pain points, demand signals, and competitive whitespace.',
+    description_ko:
+      '특정 산업 및 국가별 시장 기회, 고객 문제, 경쟁 환경, 실행 방향을 체계적으로 조사하여 리포트로 제공합니다.',
+    price_display: 'KRW 490,000 ~ 990,000 (Pilot)',
+    currency: 'KRW',
+    delivery_period: '1 ~ 2 Weeks',
+    deliverables_en: [
+      'Target Market & Industry Landscape',
+      'Customer Pain Point & Demand Analysis',
+      'Competitor & Positioning Matrix',
+      'Actionable Entry Recommendations',
+    ],
+    deliverables_ko: [
+      '목표 시장 및 산업 구조 조사',
+      '고객 문제 및 수요 분석',
+      '경쟁사 및 포지셔닝 비교',
+      '실행 방향 및 기회 요약 리포트',
+    ],
+    active: true,
+    sort_order: 1,
+    updated_at: NOW,
+  },
+  {
+    id: 'srv-validation',
+    slug: 'validation',
+    name_en: 'Validation Sprint',
+    name_ko: 'Validation Sprint (사업성 검증)',
+    description_en:
+      'End-to-end commercial feasibility validation covering customer segmentation, pricing hypotheses, unit economics, and go-to-market strategy.',
+    description_ko:
+      '고객 세그먼트 분석, 수요 검증, 가격 조사, 수익모델 검토 및 시장 진입 전략을 단기 집중 검증합니다.',
+    price_display: 'KRW 1,500,000 ~ 2,500,000 (Pilot)',
+    currency: 'KRW',
+    delivery_period: '2 ~ 4 Weeks',
+    deliverables_en: [
+      'Customer Segment & Willingness-to-Pay Review',
+      'Demand & Competitive Environment Validation',
+      'Revenue Model & Pricing Structure Design',
+      'Go-To-Market Execution Roadmap',
+    ],
+    deliverables_ko: [
+      '핵심 고객 세그먼트 및 수요 검증',
+      '가격 수용성 및 수익모델 설계',
+      '경쟁 환경 및 리스크 분석',
+      '시장 진입(GTM) 실행 로드맵',
+    ],
+    active: true,
+    sort_order: 2,
+    updated_at: NOW,
+  },
+  {
+    id: 'srv-connect',
+    slug: 'connect',
+    name_en: 'Strategic Connection',
+    name_ko: 'Strategic Connection (글로벌 파트너 연결)',
+    description_en:
+      'Cross-border sourcing and partner discovery across vetted suppliers, manufacturers, distributors, and domain specialists.',
+    description_ko:
+      '글로벌 공급사, 제조사, 유통사, 현지 전문가 발굴 및 협력 가능성 검토를 통한 B2B 연결 지원 서비스입니다.',
+    price_display: 'KRW 1,000,000 ~ 3,000,000 / Custom',
+    currency: 'KRW',
+    delivery_period: 'Custom Scope',
+    deliverables_en: [
+      'Global Supplier / Manufacturer Shortlist',
+      'Local Partner & Channel Screening',
+      'Initial Outreach & Feasibility Briefing',
+      'Cross-Border Collaboration Support',
+    ],
+    deliverables_ko: [
+      '글로벌 공급사·제조사·유통사 후보 발굴',
+      '현지 사업 파트너 적합성 검토',
+      '협력 가능성 사전 브리핑',
+      'B2B 미팅 및 연결 지원',
+    ],
+    active: true,
+    sort_order: 3,
+    updated_at: NOW,
+  },
+  {
+    id: 'srv-membership',
+    slug: 'membership',
+    name_en: 'Intelligence Membership',
+    name_ko: 'Intelligence Membership (프리미엄 멤버십)',
+    description_en:
+      'Recurring access to deep-dive global opportunity reports, curated signal digests, and sector databases.',
+    description_ko:
+      '심층 글로벌 시장 정보 및 사업 기회 리포트 정기 구독 멤버십입니다. (준비 중)',
+    price_display: 'KRW 50,000 ~ 150,000 / Month',
+    currency: 'KRW',
+    delivery_period: 'Monthly',
+    deliverables_en: [
+      'Weekly Curated Opportunity Signals',
+      'Monthly Deep-Dive Sector Briefs',
+    ],
+    deliverables_ko: [
+      '주간 글로벌 기회 시그널 다이제스트',
+      '월간 산업별 심층 리포트',
+    ],
+    active: false, // Disabled until admin activates per Spec 12.5
+    sort_order: 4,
+    updated_at: NOW,
+  },
+];
+
+export const DEFAULT_VENTURES: VentureItem[] = [
+  {
+    id: 'ven-searfit',
+    slug: 'searfit',
+    name: 'SEARFIT',
+    category: 'Digital Media',
+    status: 'Active',
+    tagline_en: 'High-signal digital media & consumer lifestyle intelligence.',
+    tagline_ko: '디지털 미디어 및 컨슈머 라이프스타일 콘텐츠 플랫폼',
+    description_en:
+      'SEARFIT operates as ZAVISTONE’s digital media division, producing structured editorial content and audience-driven digital properties.',
+    description_ko:
+      'SEARFIT은 ZAVISTONE의 디지털 미디어 영역으로, 구조화된 에디토리얼 콘텐츠와 독자 중심 디지털 미디어를 운영합니다.',
+    website_url: '',
+    featured_image: '/hero-bg.jpg',
+    sort_order: 1,
+    visible: true,
+    updated_at: NOW,
+  },
+  {
+    id: 'ven-jinray-studio',
+    slug: 'jinray-studio',
+    name: 'JINRAY STUDIO',
+    category: 'Creative Studio',
+    status: 'Active',
+    tagline_en: 'Brand architecture, editorial design, and digital product studio.',
+    tagline_ko: '브랜드 아키텍처, 에디토리얼 디자인 및 디지털 프로덕트 스튜디오',
+    description_en:
+      'JINRAY STUDIO leads creative direction, brand identity systems, and digital experience engineering across ZAVISTONE ventures.',
+    description_ko:
+      'JINRAY STUDIO는 브랜드 아이덴티티, 에디토리얼 UX, 디지털 프로덕트 설계를 총괄하는 크리에이티브 스튜디오입니다.',
+    website_url: '',
+    featured_image: '/hero-bg.jpg',
+    sort_order: 2,
+    visible: true,
+    updated_at: NOW,
+  },
+  {
+    id: 'ven-vaso',
+    slug: 'vaso',
+    name: 'VASO',
+    category: 'Digital Product & Safety',
+    status: 'In Development',
+    tagline_en: 'Next-generation digital safety & verification infrastructure.',
+    tagline_ko: '차세대 디지털 안전 및 검증 인프라 프로젝트',
+    description_en:
+      'VASO explores practical digital safety and verification tooling designed for modern cross-border digital environments.',
+    description_ko:
+      'VASO는 국경 없는 디지털 환경을 위한 실용적인 디지털 안전 및 검증 도구를 연구·개발하는 프로젝트입니다.',
+    website_url: '',
+    featured_image: '/hero-bg.jpg',
+    sort_order: 3,
+    visible: true,
+    updated_at: NOW,
+  },
+];
+
+export const DEFAULT_OPPORTUNITIES: OpportunityItem[] = [
+  {
+    id: 'opp-ai-edge-smb',
+    slug: 'vertical-ai-workflow-apac-smb',
+    title_en: 'Vertical AI Workflow Automation for Cross-Border SMBs',
+    title_ko: '크로스보더 중소기업을 위한 버티컬 AI 워크플로우 자동화',
+    industry: 'Artificial Intelligence',
+    country: 'APAC / Global',
+    summary_en:
+      'Growing demand among export-oriented SMBs for multilingual documentation, customs compliance, and vendor coordination workflows.',
+    summary_ko:
+      '수출입 중소기업을 중심으로 다국어 문서 처리, 통관 컴플라이언스, 공급사 협업 자동화 수요가 확대되고 있습니다.',
+    source_name: 'ZAVISTONE Research Desk',
+    source_url: 'https://zavistone.com/intelligence/',
+    evaluation_status: 'RESEARCHING',
+    score_market_demand: 21,
+    score_growth_potential: 17,
+    score_monetization: 16,
+    score_entry_feasibility: 12,
+    score_competitive_position: 8,
+    score_evidence_quality: 8,
+    total_score: 82,
+    visible: true,
+    updated_at: NOW,
+  },
+  {
+    id: 'opp-sustainable-packaging',
+    slug: 'sustainable-cold-chain-packaging-sea',
+    title_en: 'Recyclable Cold-Chain Packaging Supply in Southeast Asia',
+    title_ko: '동남아시아 친환경 콜드체인 패키징 공급 기회',
+    industry: 'Sustainability & Mobility',
+    country: 'Southeast Asia',
+    summary_en:
+      'E-commerce grocery and cross-border logistics expansion creating structural demand for compliant recyclable thermal packaging.',
+    summary_ko:
+      '동남아 신선식품 이커머스 및 물류 확장에 따라 친환경 보냉 패키징 제조·유통 파트너십 수요가 증가하고 있습니다.',
+    source_name: 'ZAVISTONE Research Desk',
+    source_url: 'https://zavistone.com/intelligence/',
+    evaluation_status: 'CANDIDATE',
+    score_market_demand: 19,
+    score_growth_potential: 16,
+    score_monetization: 15,
+    score_entry_feasibility: 11,
+    score_competitive_position: 7,
+    score_evidence_quality: 7,
+    total_score: 75,
+    visible: true,
+    updated_at: NOW,
+  },
+];
+
+export const DEFAULT_WITHOUT_BORDERS_ARTICLES: ArticleItem[] = [
+  {
+    id: 'art-wb-1',
+    slug: 'building-an-independent-research-desk-from-anywhere',
+    section: 'without-borders',
+    category: 'Work Anywhere',
+    tags: ['Remote Work', 'Independent Business', 'Global Living'],
+    title_en: 'Building an Independent Research Desk From Anywhere',
+    title_ko: '어디서나 작동하는 독립 리서치 데스크 구축하기',
+    summary_en:
+      'How small cross-border operators structure asynchronous intelligence gathering, client validation sprints, and global vendor networks without fixed headquarters.',
+    summary_ko:
+      '고정된 오피스 없이 비동기 시장 조사, 고객 검증 스프린트, 글로벌 파트너 네트워크를 운영하는 독립 비즈니스의 구조적 원칙을 다룹니다.',
+    body_en: `## Operating Without Fixed Borders
+
+Modern opportunity discovery is no longer tied to a single financial district. With structured primary research, reliable local partners, and asynchronous workflows, a lean independent studio can evaluate markets across Seoul, Singapore, Tokyo, and London simultaneously.
+
+### Core Principles
+1. **Asynchronous Documentation**: Every market hypothesis is documented with verifiable sources before any outreach begins.
+2. **Modular Execution**: Separate intelligence gathering from local execution partners so operations remain lightweight.
+3. **Evidence Over Hype**: Focus on real customer willingness to pay rather than abstract trend headlines.`,
+    body_ko: `## 고정된 국경 없는 비즈니스 운영
+
+오늘날 사업 기회의 발견은 특정 금융 중심지에 묶여 있지 않습니다. 체계적인 1차 리서치, 신뢰할 수 있는 현지 파트너, 비동기 워크플로우가 결합되면 소규모 독립 스튜디오도 서울, 싱가포르, 도쿄, 런던 시장을 동시에 분석하고 연결할 수 있습니다.
+
+### 핵심 운영 원칙
+1. **비동기 문서화**: 모든 시장 가설은 접촉 전 검증 가능한 출처와 함께 문서화합니다.
+2. **모듈형 실행**: 정보 수집과 현지 실행 파트너를 분리해 조직을 가볍게 유지합니다.
+3. **과장보다 근거**: 추상적 유행이 아닌 실제 고객의 지불 의사와 시장 수요에 집중합니다.`,
+    featured_image: '/hero-bg.jpg',
+    author: 'JINRAY',
+    source_name: 'ZAVISTONE Field Notes',
+    source_url: '',
+    verification_status: 'VERIFIED',
+    status: 'published',
+    seo_title: 'Building an Independent Research Desk From Anywhere | ZAVISTONE',
+    seo_description:
+      'Operational playbook for running an independent global research and opportunity validation desk across borders.',
+    published_at: NOW,
+    updated_at: NOW,
+  },
+];
+
+export const DEFAULT_INTELLIGENCE_SOURCES: IntelligenceSource[] = [
+  { id: 'src-1', name: 'MIT Technology Review', url: 'https://www.technologyreview.com/feed/', source_type: 'RSS', trust_level: 'Tier 1', category: 'Technology', country: 'US', language: 'en', active: true },
+  { id: 'src-2', name: 'OpenAI News', url: 'https://openai.com/news/rss.xml', source_type: 'Corporate', trust_level: 'Tier 1', category: 'Artificial Intelligence', country: 'US', language: 'en', active: true },
+  { id: 'src-3', name: 'Federal Reserve News', url: 'https://www.federalreserve.gov/feeds/press_all.xml', source_type: 'Government', trust_level: 'Tier 1', category: 'Global Markets', country: 'US', language: 'en', active: true },
+  { id: 'src-4', name: 'SEC EDGAR Releases', url: 'https://www.sec.gov/news/pressreleases.rss', source_type: 'Government', trust_level: 'Tier 1', category: 'Global Markets', country: 'US', language: 'en', active: true },
+  { id: 'src-5', name: 'ArXiv AI Research', url: 'http://export.arxiv.org/rss/cs.AI', source_type: 'RSS', trust_level: 'Tier 1', category: 'Artificial Intelligence', country: 'Global', language: 'en', active: true },
+  { id: 'src-6', name: 'TechCrunch AI', url: 'https://techcrunch.com/category/artificial-intelligence/feed/', source_type: 'RSS', trust_level: 'Tier 2', category: 'Emerging Industries', country: 'US', language: 'en', active: true },
+  { id: 'src-7', name: 'VentureBeat AI', url: 'https://feeds.feedburner.com/venturebeat/SdfU', source_type: 'RSS', trust_level: 'Tier 2', category: 'Technology', country: 'US', language: 'en', active: true },
+  { id: 'src-8', name: 'Hacker News AI', url: 'https://hnrss.org/newest?q=AI+OR+LLM+OR+GPU', source_type: 'RSS', trust_level: 'Tier 2', category: 'Digital Economy', country: 'Global', language: 'en', active: true },
+];
