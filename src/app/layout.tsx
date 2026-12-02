@@ -3,71 +3,82 @@ import Script from 'next/script';
 import './globals.css';
 import { BASE_URL, getOrganizationSchema, getWebsiteSchema } from '@/lib/seo';
 import { LanguageProvider } from '@/context/LanguageContext';
+import { getSiteSettings } from '@/lib/db';
 
 const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
 const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
-export const metadata: Metadata = {
-  title: 'Zavistone | Building a Legacy Beyond Borders',
-  description: 'Global digital venture studio founded by JINRAY. Ideas into Assets. Experiences into Value. Scaling digital media, creative IP, sovereign AI intelligence, and institutional digital asset infrastructure.',
-  keywords: [
-    'Zavistone',
-    'JINRAY',
-    'Digital Venture Studio',
-    'Searfit',
-    'Jinray Studio',
-    'Zavistone Intelligence',
-    'Digital Ventures',
-    'VASO Infrastructure',
-    'AI Compute Standard',
-    'Digital Assets',
-  ],
-  metadataBase: new URL(BASE_URL),
-  alternates: {
-    canonical: '/',
-  },
-  openGraph: {
-    title: 'Zavistone | Building a Legacy Beyond Borders',
-    description: 'Ideas into Assets. Experiences into Value. A global digital venture studio founded by JINRAY.',
-    type: 'website',
-    url: BASE_URL,
-    siteName: 'Zavistone',
-    images: [
-      {
-        url: '/logo.png',
-        width: 1200,
-        height: 630,
-        alt: 'Zavistone Wordmark',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Zavistone | Building a Legacy Beyond Borders',
-    description: 'Ideas into Assets. Experiences into Value. Global digital venture studio founded by JINRAY.',
-    images: ['/logo.png'],
-  },
-  verification: gscVerification ? { google: gscVerification } : undefined,
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings();
+  const title = settings.seo.siteTitle || 'ZAVISTONE | Global Opportunity Intelligence';
+  const description =
+    settings.seo.siteDescription ||
+    'Discover Opportunities. Build Without Borders. We explore emerging markets, validate business opportunities, and connect people and resources to turn ideas into action.';
+  const ogImage = settings.seo.ogImage || '/logo.png';
 
-export default function RootLayout({
+  return {
+    title,
+    description,
+    keywords: [
+      'ZAVISTONE',
+      'Global Opportunity Intelligence',
+      'Opportunity Scan',
+      'Business Validation',
+      'Strategic Connection',
+      'Without Borders',
+      'JINRAY',
+      'SEARFIT',
+      'VASO',
+    ],
+    metadataBase: new URL(BASE_URL),
+    alternates: {
+      canonical: '/',
+    },
+    openGraph: {
+      title,
+      description,
+      type: 'website',
+      url: BASE_URL,
+      siteName: 'ZAVISTONE',
+      images: [{ url: ogImage, width: 1200, height: 630, alt: 'ZAVISTONE' }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [ogImage],
+    },
+    verification: gscVerification ? { google: gscVerification } : undefined,
+  };
+}
+
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   const orgSchema = getOrganizationSchema();
   const websiteSchema = getWebsiteSchema();
+  const settings = await getSiteSettings();
+  const { design, adsense } = settings;
+
+  const adsenseActive = Boolean(adsense.enabled && adsense.publisher_id?.trim());
 
   return (
     <html lang="en" translate="no" suppressHydrationWarning>
       <head>
         <meta name="google" content="notranslate" />
-        {/* JSON-LD Organization Schema */}
+        <style>{`:root {
+          --zavi-navy: ${design.primaryColor || '#101827'};
+          --zavi-charcoal: ${design.secondaryColor || '#17191D'};
+          --zavi-ivory: ${design.lightBgColor || '#F5F2EA'};
+          --zavi-gold: ${design.accentColor || '#B9A77B'};
+          --zavi-warm-gray: ${design.neutralColor || '#A8A49B'};
+        }`}</style>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
         />
-        {/* JSON-LD Website Schema */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
@@ -78,7 +89,16 @@ export default function RootLayout({
           {children}
         </LanguageProvider>
 
-        {/* GA4 Integration Framework (Active when NEXT_PUBLIC_GA_ID env var is present) */}
+        {adsenseActive && (
+          <Script
+            id="google-adsense"
+            async
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsense.publisher_id}`}
+            crossOrigin="anonymous"
+            strategy="afterInteractive"
+          />
+        )}
+
         {gaId && (
           <>
             <Script
@@ -90,9 +110,7 @@ export default function RootLayout({
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
                 gtag('js', new Date());
-                gtag('config', '${gaId}', {
-                  page_path: window.location.pathname,
-                });
+                gtag('config', '${gaId}', { page_path: window.location.pathname });
               `}
             </Script>
           </>

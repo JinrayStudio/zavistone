@@ -1,178 +1,203 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
-@import '../styles/design-system.css';
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
 
 :root {
-  /* Legacy alias mappings for backwards compatibility */
-  --zavi-red: var(--zavi-crimson);
-  --zavi-red-light: var(--zavi-crimson-light);
-  --zavi-red-dark: #661217;
-  --zavi-white: var(--zavi-ivory);
-  --zavi-light: var(--zavi-ivory-soft);
-  --zavi-muted: var(--zavi-ivory-muted);
-  --zavi-dim: var(--zavi-text-dim);
+  /* Master Spec v1.0 Brand Palette */
+  --zavi-navy: #101827;
+  --zavi-charcoal: #17191D;
+  --zavi-ivory: #F5F2EA;
+  --zavi-gold: #B9A77B;
+  --zavi-warm-gray: #A8A49B;
+
+  /* Extended Surface & Border Tokens */
+  --zavi-bg-dark: #101827;
+  --zavi-surface-dark: #17191D;
+  --zavi-surface-elevated: #1E2430;
+  --zavi-border-dark: rgba(185, 167, 123, 0.22);
+  --zavi-border-subtle: rgba(168, 164, 155, 0.16);
+  --zavi-border-light: rgba(16, 24, 39, 0.12);
+  --zavi-text-on-dark: #F5F2EA;
+  --zavi-text-muted-dark: #A8A49B;
+  --zavi-text-on-light: #101827;
+  --zavi-text-muted-light: #4B5563;
+
+  /* Typography */
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', 'Manrope', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Legacy compatibility aliases */
+  --dark-bg: #101827;
+  --dark-surface: #17191D;
+  --dark-border: rgba(168, 164, 155, 0.18);
+  --red-primary: #B9A77B;
+  --text-white: #F5F2EA;
+  --text-light: #E5E1D8;
+  --text-muted: #A8A49B;
+  --text-dim: #7C7870;
+  --zavi-obsidian: #17191D;
+  --zavi-ivory-soft: #E8E4DA;
+  --zavi-ivory-muted: #A8A49B;
+  --zavi-gold-glow: rgba(185, 167, 123, 0.18);
+  --zavi-border-gold: rgba(185, 167, 123, 0.28);
+  --zavi-text-dim: #7C7870;
+  --z-header: 100;
 }
 
-/* ================================================
-   Reset & Base
-   ================================================ */
-*,
-*::before,
-*::after {
+* {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 html {
   scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  font-family: var(--font-sans);
+  background-color: var(--zavi-navy);
+  color: var(--zavi-ivory);
 }
 
 body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--zavi-navy);
+  color: var(--zavi-ivory);
   font-family: var(--font-sans);
-  font-size: 1rem;
-  line-height: 1.6;
-  color: var(--zavi-light);
-  background: var(--zavi-black);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* Focus accessibility (WCAG 2.2 AA) */
+:focus-visible {
+  outline: 2px solid var(--zavi-gold);
+  outline-offset: 2px;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-serif);
-  font-weight: 500;
-  color: var(--zavi-white);
-}
-
-/* ================================================
-   Animations
-   ================================================ */
-@keyframes float {
-
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-20px);
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 
-@keyframes glow {
-
-  0%,
-  100% {
-    filter: drop-shadow(0 0 40px rgba(204, 0, 0, 0.4));
-  }
-
-  50% {
-    filter: drop-shadow(0 0 80px rgba(204, 0, 0, 0.6));
-  }
-}
-
-@keyframes rotate3d {
-  0% {
-    transform: rotateY(0deg);
-  }
-
-  100% {
-    transform: rotateY(360deg);
-  }
-}
-
-/* ================================================
-   Utility Classes
-   ================================================ */
-.container-main {
+.zavi-container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1280px;
   margin: 0 auto;
   padding: 0 1.5rem;
 }
 
-@media (min-width: 768px) {
-  .container-main {
-    padding: 0 2rem;
-  }
-}
-
-.btn-primary {
+.zavi-eyebrow {
   display: inline-block;
-  padding: 0.875rem 2rem;
-  background: var(--zavi-red);
-  color: var(--zavi-white);
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  border: none;
-  cursor: pointer;
-  transition: all 0.3s ease;
+  color: var(--zavi-gold);
 }
 
-.btn-primary:hover {
-  background: var(--zavi-red-light);
-  box-shadow: 0 0 30px rgba(204, 0, 0, 0.5);
-}
-
-.section-title {
+.zavi-heading-serif {
   font-family: var(--font-serif);
-  font-size: 2rem;
   font-weight: 500;
-  color: var(--zavi-white);
-  margin-bottom: 1rem;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
 }
 
-@media (min-width: 768px) {
-  .section-title {
-    font-size: 2.5rem;
+/* 12-Column Responsive Bento Grid */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.bento-span-small { grid-column: span 3; }
+.bento-span-medium { grid-column: span 4; }
+.bento-span-large { grid-column: span 6; }
+.bento-span-wide { grid-column: span 8; }
+.bento-span-tall { grid-column: span 4; grid-row: span 2; }
+.bento-span-full { grid-column: span 12; }
+
+@media (max-width: 1024px) {
+  .bento-span-small { grid-column: span 6; }
+  .bento-span-medium { grid-column: span 6; }
+  .bento-span-large { grid-column: span 12; }
+  .bento-span-wide { grid-column: span 12; }
+  .bento-span-tall { grid-column: span 6; grid-row: span 1; }
+}
+
+@media (max-width: 640px) {
+  .bento-grid { gap: 1rem; }
+  .bento-span-small,
+  .bento-span-medium,
+  .bento-span-large,
+  .bento-span-wide,
+  .bento-span-tall,
+  .bento-span-full {
+    grid-column: span 12;
   }
 }
 
-.card {
-  padding: 1.5rem;
-  background: var(--zavi-surface);
-  border: 1px solid var(--zavi-border);
-  transition: all 0.3s ease;
+/* Editorial Cards */
+.zavi-card {
+  background: var(--zavi-surface-dark);
+  border: 1px solid var(--zavi-border-subtle);
+  border-radius: 12px;
+  padding: 1.75rem;
+  transition: border-color 0.25s ease, transform 0.25s ease;
 }
 
-.card:hover {
-  border-color: var(--zavi-red);
-  transform: translateY(-4px);
+.zavi-card:hover {
+  border-color: var(--zavi-border-gold);
 }
 
-/* ================================================
-   Scrollbar & Selection
-   ================================================ */
-::-webkit-scrollbar {
-  width: 6px;
+.zavi-card-ivory {
+  background: var(--zavi-ivory);
+  color: var(--zavi-navy);
+  border: 1px solid var(--zavi-border-light);
+  border-radius: 12px;
+  padding: 1.75rem;
 }
 
-::-webkit-scrollbar-track {
-  background: var(--zavi-charcoal);
+.zavi-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  background-color: var(--zavi-gold);
+  color: var(--zavi-navy);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  border-radius: 6px;
+  border: 1px solid var(--zavi-gold);
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-::-webkit-scrollbar-thumb {
-  background: var(--zavi-gray);
-  border-radius: 3px;
+.zavi-btn-primary:hover {
+  opacity: 0.92;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--zavi-red);
+.zavi-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  background-color: transparent;
+  color: var(--zavi-ivory);
+  font-weight: 500;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  border-radius: 6px;
+  border: 1px solid var(--zavi-border-gold);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-::selection {
-  background: var(--zavi-red);
-  color: var(--zavi-white);
+.zavi-btn-secondary:hover {
+  background-color: rgba(185, 167, 123, 0.1);
+  border-color: var(--zavi-gold);
 }
