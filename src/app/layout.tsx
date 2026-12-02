@@ -4,6 +4,7 @@ import './globals.css';
 import { BASE_URL, getOrganizationSchema, getWebsiteSchema } from '@/lib/seo';
 import { LanguageProvider } from '@/context/LanguageContext';
 import { getSiteSettings } from '@/lib/db';
+import AdminModeBar from '@/components/AdminModeBar';
 
 const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
 const gaId = process.env.NEXT_PUBLIC_GA_ID;
@@ -87,6 +88,7 @@ export default async function RootLayout({
       <body className="notranslate">
         <LanguageProvider>
           {children}
+          <AdminModeBar />
         </LanguageProvider>
 
         {adsenseActive && (
