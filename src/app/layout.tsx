@@ -11,10 +11,8 @@ const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
-  const title = settings.seo.siteTitle || 'ZAVISTONE | Global Opportunity Intelligence';
-  const description =
-    settings.seo.siteDescription ||
-    'Discover Opportunities. Build Without Borders. We explore emerging markets, validate business opportunities, and connect people and resources to turn ideas into action.';
+  const title = 'Zavistone — Clear signals. Lasting digital assets.';
+  const description = '자비스톤(Zavistone)은 혼란 속에 명료한 기준을 세워, 오래 남는 자산을 만드는 인사이트 스튜디오입니다.';
   const ogImage = settings.seo.ogImage || '/logo.png';
 
   return {
@@ -22,9 +20,9 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     keywords: [
       'ZAVISTONE',
-      'Global Opportunity Intelligence',
+      'Digital Assets',
       'Opportunity Scan',
-      'Business Validation',
+      'Research Archive',
       'Strategic Connection',
       'Without Borders',
       'JINRAY',
