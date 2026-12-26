@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { Language, translations } from '@/lib/i18n/translations';
 
 interface LanguageContextType {
@@ -10,6 +10,9 @@ interface LanguageContextType {
   t: typeof translations.en;
 }
 
+const STORAGE_KEY = 'zavi_lang';
+const COOKIE_KEY = 'zavi_lang';
+
 const LanguageContext = createContext<LanguageContextType>({
   lang: 'en',
   setLang: () => {},
@@ -17,38 +20,65 @@ const LanguageContext = createContext<LanguageContextType>({
   t: translations.en,
 });
 
+function isLanguage(value: unknown): value is Language {
+  return value === 'en' || value === 'ko';
+}
+
+function readCookie(name: string): string | null {
+  if (typeof document === 'undefined') return null;
+  const match = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`));
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
+/** Resolve the preferred language: ?lang= → localStorage → cookie → browser → en */
+function resolveInitialLang(): Language {
+  if (typeof window === 'undefined') return 'en';
+
+  const query = new URLSearchParams(window.location.search).get('lang');
+  if (isLanguage(query)) return query;
+
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (isLanguage(saved)) return saved;
+  } catch {
+    /* storage blocked — fall through */
+  }
+
+  const cookie = readCookie(COOKIE_KEY);
+  if (isLanguage(cookie)) return cookie;
+
+  const browserLang = navigator.language?.toLowerCase() || '';
+  return browserLang.startsWith('ko') ? 'ko' : 'en';
+}
+
 export const LanguageProvider = ({ children }: { children: React.ReactNode }) => {
   const [lang, setLangState] = useState<Language>('en');
 
   useEffect(() => {
-    // Check saved preference in localStorage
-    const query = new URLSearchParams(location.search).get('lang');
-    let saved = query;
-    if (query !== 'en' && query !== 'ko') {
-      try { saved = localStorage.getItem('zavi_lang'); } catch {}
-    }
-    if (saved === 'en' || saved === 'ko') {
-      queueMicrotask(() => setLangState(saved));
-    } else {
-      // Auto-detect browser language if Korean, otherwise default to English
-      const browserLang = navigator.language?.toLowerCase() || '';
-      if (browserLang.startsWith('ko')) {
-        queueMicrotask(() => setLangState('ko'));
-      }
+    const initial = resolveInitialLang();
+    if (initial !== 'en') {
+      queueMicrotask(() => setLangState(initial));
     }
   }, []);
 
-  const setLang = (newLang: Language) => {
+  const setLang = useCallback((newLang: Language) => {
+    if (!isLanguage(newLang)) return;
     setLangState(newLang);
-    try { localStorage.setItem('zavi_lang', newLang); } catch {}
-    document.cookie = `zavi_lang=${newLang}; path=/; max-age=31536000; SameSite=Lax`;
-  };
+    try {
+      localStorage.setItem(STORAGE_KEY, newLang);
+    } catch {
+      /* storage blocked — cookie still records the choice */
+    }
+    document.cookie = `${COOKIE_KEY}=${newLang}; path=/; max-age=31536000; SameSite=Lax`;
+  }, []);
 
-  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
-  const toggleLang = () => {
+  const toggleLang = useCallback(() => {
     setLang(lang === 'en' ? 'ko' : 'en');
-  };
+  }, [lang, setLang]);
 
   const currentTranslations = translations[lang] || translations.en;
 
