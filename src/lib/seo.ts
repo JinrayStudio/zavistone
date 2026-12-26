@@ -1,4 +1,4 @@
-// SEO & JSON-LD Structured Data Helpers for Zavistone Global Digital Venture Studio
+// SEO & JSON-LD Structured Data Helpers for Zavistone — Digital Asset Studio
 
 export const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://zavistone.com';
 
@@ -25,19 +25,22 @@ export function getOrganizationSchema() {
         '@context': 'https://schema.org',
         '@type': 'Organization',
         name: 'Zavistone',
-        legalName: 'Zavistone Digital Venture Studio',
+        legalName: 'Zavistone',
         url: BASE_URL,
-        logo: `${BASE_URL}/logo.png`,
-        description: 'Global digital venture studio founded by JINRAY. Building a legacy beyond borders by turning ideas into assets and experiences into value across Searfit, Jinray Studio, Zavistone Intelligence, and Digital Ventures.',
+        logo: `${BASE_URL}/brand/z-mark.svg`,
+        description: 'Zavistone is a digital asset studio. We design and operate focused digital products and media brands built to endure.',
         founder: {
             '@type': 'Person',
             name: 'JINRAY',
-            jobTitle: 'Founder & Creative Director',
+            jobTitle: 'Founder',
         },
-        slogan: 'BUILDING A LEGACY BEYOND BORDERS. Ideas into Assets. Experiences into Value.',
+        slogan: 'Clear signals. Lasting digital assets.',
         sameAs: [
-            'https://twitter.com/zavistone',
-            'https://linkedin.com/company/zavistone',
+            'https://www.youtube.com/@martin3sentences',
+            'https://www.threads.net/@martin.zavistone',
+            'https://www.instagram.com/zavistone/',
+            'https://x.com/kgun3838',
+            'https://zavistone.gumroad.com',
         ],
     };
 }
@@ -48,13 +51,9 @@ export function getWebsiteSchema() {
         '@context': 'https://schema.org',
         '@type': 'WebSite',
         name: 'Zavistone',
-        alternateName: 'Zavistone Global Venture Studio',
+        alternateName: 'Zavistone Digital Asset Studio',
         url: BASE_URL,
-        potentialAction: {
-            '@type': 'SearchAction',
-            target: `${BASE_URL}/journal?q={search_term_string}`,
-            'query-input': 'required name=search_term_string',
-        },
+        inLanguage: ['en', 'ko'],
     };
 }
 
@@ -77,7 +76,7 @@ export function getArticleSchema(props: SEOProps) {
         dateModified: props.updatedAt || props.publishedAt || new Date().toISOString(),
         author: {
             '@type': 'Organization',
-            name: props.author || 'Zavistone Intelligence',
+            name: props.author || 'Zavistone',
             url: BASE_URL,
         },
         publisher: {
