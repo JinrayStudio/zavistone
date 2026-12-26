@@ -22,7 +22,11 @@ export const LanguageProvider = ({ children }: { children: React.ReactNode }) =>
 
   useEffect(() => {
     // Check saved preference in localStorage
-    const saved = localStorage.getItem('zavi_lang') as Language;
+    const query = new URLSearchParams(location.search).get('lang');
+    let saved = query;
+    if (query !== 'en' && query !== 'ko') {
+      try { saved = localStorage.getItem('zavi_lang'); } catch {}
+    }
     if (saved === 'en' || saved === 'ko') {
       queueMicrotask(() => setLangState(saved));
     } else {
@@ -36,9 +40,11 @@ export const LanguageProvider = ({ children }: { children: React.ReactNode }) =>
 
   const setLang = (newLang: Language) => {
     setLangState(newLang);
-    localStorage.setItem('zavi_lang', newLang);
+    try { localStorage.setItem('zavi_lang', newLang); } catch {}
     document.cookie = `zavi_lang=${newLang}; path=/; max-age=31536000; SameSite=Lax`;
   };
+
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
 
   const toggleLang = () => {
     setLang(lang === 'en' ? 'ko' : 'en');
