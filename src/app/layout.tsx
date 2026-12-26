@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import './globals.css';
 import { BASE_URL, getOrganizationSchema, getWebsiteSchema } from '@/lib/seo';
@@ -9,10 +9,17 @@ import AdminModeBar from '@/components/AdminModeBar';
 const gscVerification = process.env.NEXT_PUBLIC_GSC_VERIFICATION;
 const gaId = process.env.NEXT_PUBLIC_GA_ID;
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#070B09',
+};
+
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
   const title = 'Zavistone — Clear signals. Lasting digital assets.';
-  const description = '자비스톤(Zavistone)은 혼란 속에 명료한 기준을 세워, 오래 남는 자산을 만드는 인사이트 스튜디오입니다.';
+  const description =
+    'Zavistone is a digital asset studio. We design and operate focused digital products and media brands built to endure.';
   const ogImage = settings.seo.ogImage || '/logo.png';
 
   return {
@@ -20,18 +27,19 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     keywords: [
       'ZAVISTONE',
+      'Digital Asset Studio',
       'Digital Assets',
-      'Opportunity Scan',
-      'Research Archive',
-      'Strategic Connection',
-      'Without Borders',
-      'JINRAY',
+      'LIFE CODE',
+      'Martin 세 문장',
       'SEARFIT',
-      'VASO',
+      'Gumroad',
     ],
     metadataBase: new URL(BASE_URL),
     alternates: {
       canonical: '/',
+    },
+    icons: {
+      icon: [{ url: '/brand/z-mark.svg', type: 'image/svg+xml' }],
     },
     openGraph: {
       title,
@@ -39,6 +47,8 @@ export async function generateMetadata(): Promise<Metadata> {
       type: 'website',
       url: BASE_URL,
       siteName: 'ZAVISTONE',
+      locale: 'en_US',
+      alternateLocale: ['ko_KR'],
       images: [{ url: ogImage, width: 1200, height: 630, alt: 'ZAVISTONE' }],
     },
     twitter: {
