@@ -145,6 +145,15 @@ export default function Home(){
                   <span className="al-right"><span className="al-price">$14</span><span className="al-arrow" aria-hidden="true">↗</span></span>
                 </a>
               </li>
+              <li>
+                <a className="asset-link" href="https://kmong.com/gig/992089" target="_blank" rel="noopener">
+                  <span className="al-main">
+                    <span className="al-title">80 Five-Element Operating Manuals</span>
+                    <span className="al-meta">Korean edition · PDF · Kmong #992089</span>
+                  </span>
+                  <span className="al-right"><span className="al-price">₩10,000</span><span className="al-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
             </ul>
 
             <ul className="asset-list t-ko">
@@ -155,6 +164,15 @@ export default function Home(){
                     <span className="al-meta">크몽 #966082</span>
                   </span>
                   <span className="al-right"><span className="al-price">₩9,000~</span><span className="al-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a className="asset-link" href="https://kmong.com/gig/992089" target="_blank" rel="noopener">
+                  <span className="al-main">
+                    <span className="al-title">16가지 성격유형 사주 오행 80가지 사용설명서 PDF</span>
+                    <span className="al-meta">크몽 #992089</span>
+                  </span>
+                  <span className="al-right"><span className="al-price">₩10,000</span><span className="al-arrow" aria-hidden="true">↗</span></span>
                 </a>
               </li>
               <li>
