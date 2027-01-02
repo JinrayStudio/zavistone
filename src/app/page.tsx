@@ -146,6 +146,15 @@ export default function Home(){
                 </a>
               </li>
               <li>
+                <a className="asset-link" href="https://zavistone.gumroad.com/l/relationship-pattern-workbook" target="_blank" rel="noopener">
+                  <span className="al-main">
+                    <span className="al-title">Why Do I Keep Choosing the Same Person?</span>
+                    <span className="al-meta">Relationship Pattern Workbook · PDF · Gumroad</span>
+                  </span>
+                  <span className="al-right"><span className="al-price">$14.90</span><span className="al-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
                 <a className="asset-link" href="https://kmong.com/gig/992089" target="_blank" rel="noopener">
                   <span className="al-main">
                     <span className="al-title">80 Five-Element Operating Manuals</span>
@@ -200,6 +209,15 @@ export default function Home(){
                     <span className="al-meta">영문판 · Gumroad</span>
                   </span>
                   <span className="al-right"><span className="al-price">$14</span><span className="al-arrow" aria-hidden="true">↗</span></span>
+                </a>
+              </li>
+              <li>
+                <a className="asset-link" href="https://zavistone.gumroad.com/l/relationship-pattern-workbook" target="_blank" rel="noopener">
+                  <span className="al-main">
+                    <span className="al-title">Why Do I Keep Choosing the Same Person?</span>
+                    <span className="al-meta">Relationship Pattern Workbook · 영문판 · Gumroad</span>
+                  </span>
+                  <span className="al-right"><span className="al-price">$14.90</span><span className="al-arrow" aria-hidden="true">↗</span></span>
                 </a>
               </li>
             </ul>
